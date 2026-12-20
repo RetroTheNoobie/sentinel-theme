@@ -19,7 +19,7 @@
  * @param smoothness number 0.5 0..1 robot: smoothness (how slowly it follows)
  * @param preview number 0 0..9 loop a reaction: 1 DM, 2 ping, 3 message, 4 sent, 5 you typing, 6 someone typing, 7 call join, 8 in call, 9 all
  * @param hb_char number 0 0..1 character (set by the hotbar button)
- * @param hb_open switch on hotbar open (set by the hotbar button)
+ * @param hb_open switch off hotbar open (set by the hotbar button)
  */
 
 /* Let the robot through: the base layers go clear, panels stay dark glass. */
