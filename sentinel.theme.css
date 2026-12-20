@@ -1,0 +1,1420 @@
+/**
+ * @name Sentinel
+ * @description system24 layout on AMOLED black, with a curious robot eye behind Discord that watches your cursor and reacts to DMs, pings, typing, calls and sound.
+ * @author Claude for Retro (layout: refact0r's system24)
+ * @version 0.1.0
+ * @mode dark
+ * @param accent_1 color #ff0000 accent 1: main (robot, links, mentions)
+ * @param accent_2 color #df0000 accent 2: small elements
+ * @param accent_3 color #bf0000 accent 3: buttons
+ * @param accent_4 color #9f0000 accent 4: buttons, hovered
+ * @param accent_5 color #800000 accent 5: buttons, pressed
+ * @param border color #6f6f6f borders (drawn at 20%)
+ * @param labels switch on panel labels
+ * @param robot_size number 1 0.4..2 robot: size
+ * @param robot_glow number 1 0..2 robot: glow
+ * @param curiosity number 1 0..2 robot: how far it moves and turns
+ * @param visualiser switch on robot: sound ring
+ * @param grid switch on background dot grid
+ * @param smoothness number 0.5 0..1 robot: smoothness (how slowly it follows)
+ * @param preview number 0 0..9 loop a reaction: 1 DM, 2 ping, 3 message, 4 sent, 5 you typing, 6 someone typing, 7 call join, 8 in call, 9 all
+ * @param hb_char number 0 0..1 character (set by the hotbar button)
+ * @param hb_open switch on hotbar open (set by the hotbar button)
+ */
+
+/* Let the robot through: the base layers go clear, panels stay dark glass. */
+:root {
+   --app-frame-background: rgb(0 0 0 / 0%);
+   --app-frame-border: #00000000;
+   --bg-tertiary: rgb(0 0 0 / 0%);
+   --bg-secondary: rgb(0 0 0 / 0%);
+   --bg-primary: rgb(0 0 0 / 0%);
+   --bg-elevated: rgb(8 8 8 / 96%);
+   --modal-background: rgb(4 4 4 / 97%);
+}
+:root {
+  --activity-timebar-progress-background: var(--param-accent_2);
+  --app-frame-background: #00000000;
+  --app-frame-border: var(--param-border)33;
+  --app-message-embed-secondary-text: #cecece;
+  --background-accent: #0c0c0c;
+  --background-base-low: transparent;
+  --background-base-lower: transparent;
+  --background-base-lowest: transparent;
+  --background-brand: var(--param-accent_2);
+  --background-code: #000000;
+  --background-code-addition: #3bb69333;
+  --background-code-deletion: #df7a9b33;
+  --background-feedback-critical: #df7a9b33;
+  --background-feedback-info: #35afc933;
+  --background-feedback-notification: #ff0000;
+  --background-feedback-positive: #3bb69333;
+  --background-feedback-warning: #cbaa4b33;
+  --background-mod-muted: var(--param-border)1a;
+  --background-mod-normal: #0c0c0c;
+  --background-mod-strong: #181818;
+  --background-mod-subtle: var(--param-border)1a;
+  --background-scrim: #000000b2;
+  --background-scrim-lightbox: #000000e6;
+  --background-secondary-alt: #000000;
+  --background-surface-high: #000000;
+  --background-surface-higher: #000000;
+  --background-surface-highest: #000000;
+  --badge-notification-background: #ff0000;
+  --badge-primary-background: var(--param-accent_2);
+  --badge-primary-border: var(--param-accent_2);
+  --badge-primary-text: #000000;
+  --badge-rare-background: var(--param-accent_2)3d;
+  --badge-rare-border-gradient-start: var(--param-accent_2);
+  --bg-surface-raised: #000000;
+  --border-feedback-critical: var(--param-border)33;
+  --border-focus: var(--param-border)33;
+  --border-muted: var(--param-border)1a;
+  --border-normal: var(--param-border)33;
+  --border-strong: var(--param-border)33;
+  --border-subtle: var(--param-border)33;
+  --button-outline-brand-background-hover: var(--param-accent_2);
+  --button-outline-brand-border-active: var(--param-accent_3);
+  --button-outline-primary-text: #eeeeee;
+  --card-background-default: #000000;
+  --card-secondary-bg: #0c0c0c;
+  --channel-icon: #808080;
+  --channel-text-area-placeholder: #484848;
+  --channels-default: #808080;
+  --channeltextarea-background: var(--param-border)33;
+  --chart-mono-3: var(--param-accent_2);
+  --chat-background-default: #00000000;
+  --chat-input-send-button-active-background: var(--param-accent_2);
+  --chat-text-muted: #484848;
+  --checkbox-background-default: #0c0c0c;
+  --checkbox-background-hover: #181818;
+  --checkbox-background-selected-default: var(--param-accent_2);
+  --checkbox-background-selected-hover: var(--param-accent_3);
+  --checkbox-border-active: var(--param-border)33;
+  --checkbox-border-default: var(--param-border)33;
+  --checkbox-border-hover: var(--param-border)33;
+  --checkbox-border-selected-default: #ffffff1a;
+  --checkbox-border-selected-hover: #ffffff1a;
+  --checkbox-icon-active: #000000;
+  --content-inventory-media-seekbar-container: #181818;
+  --content-inventory-overlay-text-primary: #cecece;
+  --content-inventory-overlay-text-secondary: #aeaeae;
+  --control-brand-foreground: var(--param-accent_2);
+  --control-critical-primary-background-active: #ac4c6e;
+  --control-critical-primary-background-default: #ce6a8c;
+  --control-critical-primary-background-hover: #bd5b7d;
+  --control-critical-primary-border-active: #ffffff1a;
+  --control-critical-primary-border-default: #ffffff1a;
+  --control-critical-primary-border-hover: #ffffff1a;
+  --control-critical-primary-icon-active: #000000;
+  --control-critical-primary-icon-default: #000000;
+  --control-critical-primary-icon-hover: #000000;
+  --control-critical-primary-text-active: #000000;
+  --control-critical-primary-text-default: #000000;
+  --control-critical-primary-text-hover: #000000;
+  --control-critical-secondary-background-active: #484848;
+  --control-critical-secondary-background-default: #0c0c0c;
+  --control-critical-secondary-background-hover: #181818;
+  --control-critical-secondary-border-active: var(--param-border)1a;
+  --control-critical-secondary-border-default: var(--param-border)1a;
+  --control-critical-secondary-border-hover: var(--param-border)1a;
+  --control-critical-secondary-icon-active: #ff0000;
+  --control-critical-secondary-icon-default: #ff0000;
+  --control-critical-secondary-icon-hover: #ff0000;
+  --control-critical-secondary-text-active: #ff0000;
+  --control-critical-secondary-text-default: #ff0000;
+  --control-critical-secondary-text-hover: #ff0000;
+  --control-expressive-background-active: #aeaeae;
+  --control-expressive-background-default: #eeeeee;
+  --control-expressive-background-hover: #cecece;
+  --control-expressive-border-active: #ffffff1a;
+  --control-expressive-border-default: #ffffff1a;
+  --control-expressive-border-hover: #ffffff1a;
+  --control-expressive-icon-active: #000000;
+  --control-expressive-icon-default: #000000;
+  --control-expressive-icon-hover: #000000;
+  --control-expressive-text-active: #000000;
+  --control-expressive-text-default: #000000;
+  --control-expressive-text-hover: #000000;
+  --control-icon-only-background-active: var(--param-border)33;
+  --control-icon-only-background-hover: var(--param-border)1a;
+  --control-icon-only-border-active: var(--param-border)1a;
+  --control-icon-only-border-hover: var(--param-border)1a;
+  --control-icon-only-icon-active: #aeaeae;
+  --control-icon-only-icon-default: #808080;
+  --control-icon-only-icon-hover: #aeaeae;
+  --control-overlay-primary-background-active: #aeaeae;
+  --control-overlay-primary-background-default: #eeeeee;
+  --control-overlay-primary-background-hover: #cecece;
+  --control-overlay-primary-border-active: #ffffff1a;
+  --control-overlay-primary-border-default: #ffffff1a;
+  --control-overlay-primary-border-hover: #ffffff1a;
+  --control-overlay-primary-icon-active: #000000;
+  --control-overlay-primary-icon-default: #000000;
+  --control-overlay-primary-icon-hover: #000000;
+  --control-overlay-primary-text-active: #000000;
+  --control-overlay-primary-text-default: #000000;
+  --control-overlay-primary-text-hover: #000000;
+  --control-overlay-secondary-background-active: #00000066;
+  --control-overlay-secondary-background-default: #00000080;
+  --control-overlay-secondary-background-hover: #00000099;
+  --control-overlay-secondary-border-active: var(--param-border)1a;
+  --control-overlay-secondary-border-default: var(--param-border)1a;
+  --control-overlay-secondary-border-hover: var(--param-border)1a;
+  --control-overlay-secondary-icon-active: #aeaeae;
+  --control-overlay-secondary-icon-default: #aeaeae;
+  --control-overlay-secondary-icon-hover: #aeaeae;
+  --control-overlay-secondary-text-active: #aeaeae;
+  --control-overlay-secondary-text-default: #aeaeae;
+  --control-overlay-secondary-text-hover: #aeaeae;
+  --control-primary-background-active: var(--param-accent_5);
+  --control-primary-background-default: var(--param-accent_3);
+  --control-primary-background-hover: var(--param-accent_4);
+  --control-primary-border-active: #ffffff1a;
+  --control-primary-border-default: #ffffff1a;
+  --control-primary-border-hover: #ffffff1a;
+  --control-primary-icon-active: #000000;
+  --control-primary-icon-default: #000000;
+  --control-primary-icon-hover: #000000;
+  --control-primary-text-active: #000000;
+  --control-primary-text-default: #000000;
+  --control-primary-text-hover: #000000;
+  --control-secondary-background-active: #484848;
+  --control-secondary-background-default: #0c0c0c;
+  --control-secondary-background-hover: #181818;
+  --control-secondary-border-active: var(--param-border)1a;
+  --control-secondary-border-default: var(--param-border)1a;
+  --control-secondary-border-hover: var(--param-border)1a;
+  --control-secondary-icon-active: #aeaeae;
+  --control-secondary-icon-default: #aeaeae;
+  --control-secondary-icon-hover: #aeaeae;
+  --control-secondary-text-active: #aeaeae;
+  --control-secondary-text-default: #aeaeae;
+  --control-secondary-text-hover: #aeaeae;
+  --datepicker-range-background-default: var(--param-accent_2)66;
+  --datepicker-range-background-hover: var(--param-accent_2)99;
+  --expressive-gradient-blue-start: var(--param-accent_2)73;
+  --gradient-progress-pill-background: #484848;
+  --home-background: transparent;
+  --icon-default: #808080;
+  --icon-feedback-critical: #f089aa;
+  --icon-feedback-info: #49bfd9;
+  --icon-feedback-positive: #4fc6a2;
+  --icon-feedback-warning: var(--param-accent_2);
+  --icon-link: #808080;
+  --icon-muted: #808080;
+  --icon-status-dnd: #ff0000;
+  --icon-status-idle: #cbaa4b;
+  --icon-status-offline: #808080;
+  --icon-status-online: #3bb693;
+  --icon-strong: #aeaeae;
+  --icon-subtle: #808080;
+  --icon-voice-muted: #ff0000;
+  --input-background-default: #000000;
+  --input-background-error-default: #df7a9b19;
+  --input-border-active: var(--param-accent_2);
+  --input-border-default: var(--param-border)1a;
+  --input-border-error-default: #ff0000;
+  --input-border-hover: var(--param-border)33;
+  --input-placeholder-text-default: #484848;
+  --input-text-default: #aeaeae;
+  --input-text-error-default: #aeaeae;
+  --interactive-accent-background-hover: var(--param-accent_2);
+  --interactive-accent-background-selected: var(--param-accent_2);
+  --interactive-background-active: var(--param-border)33;
+  --interactive-background-hover: var(--param-border)1a;
+  --interactive-background-selected: var(--param-border)33;
+  --interactive-icon-active: #aeaeae;
+  --interactive-icon-default: #808080;
+  --interactive-icon-hover: #aeaeae;
+  --interactive-muted: #484848;
+  --interactive-text-active: #aeaeae;
+  --interactive-text-default: #808080;
+  --interactive-text-hover: #aeaeae;
+  --mention-background: var(--param-accent_2)19;
+  --mention-foreground: var(--param-accent_1);
+  --message-background-hover: var(--param-border)1a;
+  --message-highlight-background-default: var(--param-accent_2)29;
+  --message-highlight-background-hover: var(--param-accent_2)1f;
+  --message-mentioned-background-default: var(--param-accent_2)19;
+  --message-mentioned-background-hover: var(--param-accent_2)0d;
+  --mobile-legacy-button-secondary-border-default: var(--param-accent_2);
+  --mobile-voice-message-recording-lock-background-active: var(--param-accent_2);
+  --modal-background: #000000;
+  --modal-footer-background: #000000;
+  --nitro-tab-gradient-inner-ring: var(--param-accent_2)80;
+  --nitro-tab-gradient-outer-ring: var(--param-accent_2)00;
+  --notice-background-critical: #000000;
+  --notice-background-info: #1aa0b9;
+  --notice-background-positive: #24a684;
+  --notice-background-warning: #bb9b39;
+  --notice-text-critical: #000000;
+  --notice-text-info: #000000;
+  --notice-text-positive: #000000;
+  --notice-text-warning: #000000;
+  --polls-victor-fill: #3bb69319;
+  --polls-voted-fill: var(--param-accent_2)19;
+  --progressbar-indicator-background: var(--param-accent_2);
+  --progressbar-track-background: #0c0c0c;
+  --quest-home-tab-gradient-blurple-center: var(--param-accent_2);
+  --quest-home-tab-gradient-blurple-inner: var(--param-accent_2)80;
+  --quest-home-tab-gradient-blurple-outer: var(--param-accent_2)00;
+  --quest-home-tab-gradient-indigo-center: var(--param-accent_2);
+  --radio-background-active: #181818;
+  --radio-background-default: #0c0c0c;
+  --radio-background-hover: #181818;
+  --radio-background-selected-default: var(--param-accent_2);
+  --radio-background-selected-hover: var(--param-accent_3);
+  --radio-border-active: var(--param-border)33;
+  --radio-border-default: var(--param-border)33;
+  --radio-border-hover: var(--param-border)33;
+  --radio-border-selected-default: #ffffff1a;
+  --radio-border-selected-hover: #ffffff1a;
+  --radio-foreground-active: var(--param-accent_2);
+  --radio-thumb-background-active: #000000;
+  --reaction-background-active: var(--param-border)33;
+  --reaction-background-default: var(--param-border)1a;
+  --reaction-background-hover: var(--param-border)33;
+  --reaction-background-reacted-default: var(--param-accent_2)33;
+  --reaction-background-reacted-hover: var(--param-accent_2)4d;
+  --reaction-border-active: var(--param-border)33;
+  --reaction-border-default: var(--param-border)1a;
+  --reaction-border-hover: var(--param-border)1a;
+  --reaction-border-reacted-default: var(--param-accent_2);
+  --reaction-text-active: #cecece;
+  --reaction-text-default: #aeaeae;
+  --reaction-text-hover: #cecece;
+  --reaction-text-reacted-default: #eeeeee;
+  --redesign-input-control-selected: var(--param-accent_2);
+  --scrollbar-auto-thumb: #181818;
+  --scrollbar-auto-track: #00000000;
+  --scrollbar-thin-thumb: #181818;
+  --scrollbar-thin-track: #00000000;
+  --slider-indicator-background: var(--param-accent_2);
+  --slider-track-background: #0c0c0c;
+  --spine-default: #484848;
+  --standard-tab-gradient-center: var(--param-accent_2);
+  --standard-tab-gradient-inner-ring: var(--param-accent_2)80;
+  --standard-tab-gradient-outer-ring: var(--param-accent_2)00;
+  --status-danger: #ff0000;
+  --status-online: #3bb693;
+  --status-positive: #3bb693;
+  --status-positive-background: #3bb693;
+  --status-speaking: #3bb693;
+  --status-warning: #cbaa4b;
+  --switch-background-default: #0c0c0c;
+  --switch-background-hover: #0c0c0c;
+  --switch-background-selected-default: var(--param-accent_2);
+  --switch-background-selected-hover: var(--param-accent_2);
+  --switch-border-default: var(--param-border)33;
+  --switch-border-hover: var(--param-accent_2);
+  --switch-border-selected-default: var(--param-border)1a;
+  --switch-border-selected-hover: var(--param-accent_2);
+  --switch-thumb-background-default: #ffffff;
+  --switch-thumb-background-selected-default: #ffffff;
+  --switch-thumb-icon-active: var(--param-accent_2);
+  --text-brand: var(--param-accent_1);
+  --text-default: #e6e6e6;
+  --text-feedback-critical: #f089aa;
+  --text-feedback-info: var(--param-accent_1);
+  --text-feedback-positive: #4fc6a2;
+  --text-feedback-warning: #dcba5c;
+  --text-link: var(--param-accent_1);
+  --text-muted: #9a9a9a;
+  --text-overlay-light: #000000;
+  --text-status-dnd: #ff0000;
+  --text-status-idle: #cbaa4b;
+  --text-status-offline: #808080;
+  --text-status-online: #3bb693;
+  --text-strong: #f2f2f2;
+  --text-subtle: #9a9a9a;
+  --textbox-markdown-syntax: #808080;
+  --togglebutton-background-selected: var(--param-accent_2)29;
+  --togglebutton-background-selected-hover: var(--param-accent_2)3d;
+  --togglebutton-border-active: var(--param-accent_2)d6;
+  --togglebutton-border-selected: var(--param-accent_2);
+  --user-profile-background-hover: var(--param-border)1a;
+  --user-profile-border: var(--param-border)33;
+  --user-profile-note-background-focus: #000000;
+  --user-profile-overlay-background: #000000;
+  --user-profile-overlay-background-hover: var(--param-border)1a;
+  --user-profile-toolbar-background: #000000;
+  --user-profile-toolbar-border: var(--param-border)33;
+  --white: #000000;
+}
+
+/* The palette the element rules use, under names no token has. */
+:root {
+  --system24-text-0: #000000;
+  --system24-text-1: #eeeeee;
+  --system24-text-3: #aeaeae;
+  --system24-text-5: #484848;
+  --system24-bg-3: #000000;
+  --system24-bg-4: transparent;
+  --system24-border: var(--param-border)33;
+  --system24-accent-2: var(--param-accent_2);
+  --system24-accent-3: var(--param-accent_3);
+  --system24-accent-4: var(--param-accent_4);
+}
+
+/* The element rules. */
+@font-face { font-family: "DM Mono"; src: url("fonts/DMMono-Regular.ttf"); }
+@font-face { font-family: "DM Mono"; src: url("fonts/DMMono-Medium.ttf"); }
+@font-face { font-family: "gg sans"; src: local("DM Mono"); }
+@font-face { font-family: "gg sans mono"; src: local("DM Mono"); }
+
+/* Window backdrop: in system24 the gaps are the panels' own color, so only the borders separate them. */
+#workspace { background: transparent; }
+
+/* The panel look: every region is its own square panel with a 2px outline that turns accent under the pointer. */
+#rail-nav > #rail,
+#member-list-aside,
+#forum-page,
+#thread-header,
+#friends-tab-panel,
+#friends-active-now,
+#dm-profile-aside,
+#channel-header,
+#friends-header {
+  background: var(--system24-bg-4);
+  border: 2px solid var(--system24-border);
+  border-radius: 0;
+}
+#rail-nav > #rail:hover,
+#dm-profile-aside:hover {
+  border-color: var(--param-accent_2);
+}
+
+/* The outline of a panel with a label (the channel list is drawn on its own, below). GPUI paints a border over its element's children, and a label is one of them, so a real top border would run through the text. Here the outline is the panel's own background in the border color, showing under a clear border and above a first child that fills the rest, and the label cuts it. */
+#friends-header,
+#friends-tab-panel,
+#friends-active-now,
+#channel-header,
+#member-list-aside,
+#forum-page,
+#thread-header {
+  background: var(--system24-border);
+  border-color: transparent;
+  border-top-width: 0;
+  padding-top: 2px;
+}
+#friends-header::before,
+#friends-tab-panel::before,
+#friends-active-now::before,
+#channel-header::before,
+#member-list-aside::before,
+#forum-page::before,
+#thread-header::before {
+  content: "";
+  position: absolute;
+  inset: 2px 0 0 0;
+  background: var(--system24-bg-4);
+}
+#friends-header:hover,
+#friends-tab-panel:hover,
+#friends-active-now:hover,
+#channel-header:hover,
+#member-list-aside:hover,
+#forum-page:hover,
+#thread-header:hover { background: var(--param-accent_2); }
+
+/* Square corners on everything else that is painted as a box (buttons, inputs, rows, badges, status dots): system24's "unrounding". */
+#root::box { border-radius: 0; }
+
+/* Discord's top bar stays (Windows puts its window buttons in it), on the backdrop. */
+#title-bar { background: transparent; border-width: 0 0 1px 0; border-color: var(--system24-border); }
+
+/* 12px around everything and between the rail, the channel list and the content, which are one row. Below the top bar the panels start 7px down, leaving room for their labels: Discord clips the channel list to its slot, which begins 1px below the row, so its panel starts 6px into it, and the rail and the content come down 7px; the channels label then just clears the clip. */
+#app-body { padding-top: 25px; padding-left: 12px; padding-right: 12px; padding-bottom: 7px; }
+
+/* Server rail. Discord sizes its slot from the window's height, not the body's, so it runs on behind the user panel and cannot be resized; the panel is drawn on the inner element and its padding ends it level with the channel list, 12px above the user panel. Its first icon stands 12px off the top, as off the sides. */
+#rail-nav { padding-top: 7px; padding-bottom: 29.25px; }
+#rail-nav > #rail { padding-top: 12px; }
+
+/* Its icons stand 12px off the panel's sides, as on the web. Discord lays every row out 72px wide from the inside of the panel's left border, so the rows are 64px (the icon's 40 and 12 twice) and the panel is those and its borders. `max-width` leaves the short divider alone. Discord starts an open folder's servers 12px left of its 48px box; here they start 8px left of it. */
+#rail-nav { width: 68px; }
+#rail-list > div, #rail-list > div > div:not([id]) { max-width: 64px; }
+#home, #guild, #folder, #rail-add, #rail-discover { width: 64px; }
+#folder-items { left: 4px; }
+
+/* The fade Discord draws at the bottom of the rail. */
+#rail-nav > div:nth-child(4) { display: none; }
+/* The layer the rail's scrollbar is drawn on covers all of #rail-nav, past the panel drawn on #rail; this keeps it inside the panel and clear of its corners. */
+#rail-nav > div:nth-child(3) { top: 11px; bottom: 40px; right: 4px; }
+
+/* Channel sidebar. Discord runs its slot to the bottom under its floating user panel, and pads the list (#channels) by the panel's height, so the list ends above the panel in every state: idle, in a call, with a quest card. As an absolute box near the slot's bottom, the list ends 12px above the panel, level with the rail. Its slot starts 73px in whatever the rail's width, so 7px more leaves the 12px gap; the 12px to the chat comes off its right (a margin on the content area is laid out twice for two frames after a channel switch). Its width is whatever the user dragged it to; `width: auto` lets `right` apply. */
+#sidebar-nav { position: absolute; top: -4px; bottom: 16.25px; left: 7px; right: 12px; width: auto; height: auto; padding-top: 12px; }
+
+/* Discord's own frame around the channel list's slot: a border on its left and top, painted by #app-body itself, which would show in the gap. */
+#app-body > ::box { border-width: 0; }
+
+/* The panel is drawn in two halves, since the sidebar runs on below the list. The top half is an added box over the sidebar's upper half, behind the header, the banner and the top of the list; the bottom half is the list's own box, which covers the top half's open end and ends with the list. The sidebar keeps a transparent border, so the halves line up with its edges. The label sits on the top half's line, since that is a sibling painted before it; both start 10px into the sidebar (see the banner below). There is no hover outline: a rule cannot reach both halves. */
+#sidebar-nav { background: transparent; border: 2px solid transparent; border-top-width: 0; border-radius: 0; }
+/* animosity: the list's own box lights its sides and bottom (the sidebar itself runs on to the window's bottom). The top half's line stays as it is. */
+#sidebar-nav::before { content: ""; position: absolute; top: 10px; left: -2px; right: -2px; height: 50%; background: var(--system24-bg-4); border: 2px solid var(--system24-border); border-bottom-width: 0; }
+#sidebar-nav > #channels { margin-left: -2px; margin-right: -2px; }
+#sidebar-nav > #channels > div { background: var(--system24-bg-4); border: 2px solid var(--system24-border); border-top-width: 0; }
+/* Discord pads the DM list 4px less than a server's, so it moves up by that; its top border takes the place of the line under the search bar it now covers. */
+#sidebar-nav > #channels > #dm-list-box { position: relative; top: -4px; border-top-width: 2px; }
+
+/* Server banner. Discord sizes the header strip's pictures (the blurred copy and the shade) from the width the list was dragged to, not from the panel, so they run 12px past it into the gap; the sidebar clips them at its sides. The clip also cuts at its top, so the sidebar starts 10px higher, with that much padding, to keep the label inside it (the panel's halves and the list are placed absolutely and don't move). The strip covers the panel's right border, which is drawn again over it, on the panel's color since the border's is translucent. */
+#sidebar-nav { overflow-x: hidden; }
+#guild-header-row::after { content: ""; position: absolute; top: 0; bottom: 0; right: -2px; width: 2px; background: var(--system24-bg-4); border-width: 0 2px 0 0; border-color: var(--system24-border); }
+/* The full banner sits under the list, whose box hid it. The list's box is now drawn only from its middle down, where the top half's box ends further down, so the halves still meet. */
+#channel-list-drop { background: transparent; border-color: transparent; }
+#channel-list-drop::before { content: ""; position: absolute; top: 50%; bottom: -2px; left: -2px; right: -2px; background: var(--system24-bg-4); border: 2px solid var(--system24-border); border-top-width: 0; }
+
+/* At the top of the list the header row is the fourth layer; this removes Discord's own light line along its top. */
+#sidebar-nav > div > div:nth-child(4) { border-top-width: 0; }
+
+/* User panel: under the rail and the channel list, placed by Discord 8px inside the body's padding, which `left` and `bottom` take back. Discord sizes it from the channel list too, but ends it 16px short of the list's slot, which is 12px wider than the list. So the panel is drawn by an added first child, which reaches 4px further and follows the list when it is resized, in place of the frame Discord outlines it with (the quest banner's wrapper, or on older builds an unnamed child); what it holds widens the same 4px, the quest banner's card too. The panel keeps a border of its own, unseen: Discord sizes the rail's slot from it. `:hover` goes on a container with an ID, so this frame has no hover border. */
+#user-panels { left: -8px; bottom: -8px; background: var(--system24-border); border: 2px solid transparent; }
+/* animosity: the outline is #user-panels' background through its clear border, so it lights up; it now ends 4px short of the channel list. */
+#user-panels:hover { background: var(--param-accent_2); }
+#user-panels::before { content: ""; position: absolute; inset: 0; background: var(--system24-bg-4); border-width: 0; border-radius: 0; }
+#user-panels > div:not(#account-row) { border-width: 0; }
+#user-panels > div, #user-panels > div[id]:not(#account-row) > div { margin-right: 0; }
+
+/* Content area: the wrappers that painted one flat background become transparent; the 12px between them and the channel list is taken off the list (`right` on #sidebar-nav), since a margin here is laid out twice for two frames after each channel switch; and the column holding the header and the chat row gets the 12px between them. */
+#app-body > div > div:not([id]) { background: transparent; border-width: 0; margin-top: 7px; }
+#app-body > div > div:not([id]) > div:not([id]):nth-child(1) { background: transparent; gap: 12px; }
+
+/* The DM profile stands 12px off the chat. */
+#side-panel-dm-profile { margin-left: 12px; }
+
+/* The member list's slot stands 1px off the chat; 11px more makes the 12px gap, and `width: auto` keeps its right edge at the window's padding. */
+#member-list-aside { width: auto; margin-left: 11px; }
+/* The forum sits lower than the chat by the content's top margin; placed in its slot, it starts 12px under the header and keeps its bottom. */
+#forum-page { position: absolute; top: -7px; bottom: 0; left: 0; right: 0; width: auto; height: auto; }
+/* A thread or forum post open beside the chat: its header and chat become panels with the 12px gap, like the channel's. Its slot (no ID) paints the panel color and stands 1px inside the content's edges, and 9px off the forum; without its padding and with 4px on the left, the panels line up with the rest. The slot and the pane would clip the header's label. */
+#app-body > div > div > div > div:not([id]) > div:not([id]):nth-child(2) { background: transparent; padding: 0 0 0 4px; border-width: 0; overflow: visible; }
+#thread-pane { gap: 12px; overflow: visible; }
+/* It and the forum sit lower than the chat by the content's top margin, as the Friends header does. */
+#member-list-aside { margin-top: -7px; }
+
+/* Chat and input as two panels (system24's "separated" chat bar). chat-pane is a column: the message list (child 2) becomes one panel and the input's wrapper (child 3), which Discord pulls 16px up over the list, sits 12px below it. The list's panel has no ID, so it cannot have a hover border (`:hover` goes on a container with an ID); the input's is drawn on the box inside `#composer-area`, whose label then cuts its border. */
+/* animosity: the chat's outline is #chat-pane's background through a clear border, so it lights up. The input's wrapper covers the rest of it in the backdrop color, leaving 2px above it as the chat's bottom line and the 12px gap below that. Hovering the input lights the chat too (it is inside #chat-pane). */
+#chat-pane { background: var(--system24-border); border: 2px solid transparent; border-radius: 0; }
+#chat-pane:hover { background: var(--param-accent_2); }
+#chat-pane > div:nth-child(2) { background: var(--system24-bg-4); border-width: 0; }
+#chat-pane > div:nth-child(3) { margin: 2px -2px -2px -2px; padding-top: 10px; background: var(--system24-bg-4); }
+
+/* The message list ends 40px above its bottom to clear the overlapping input and the typing row; with the input outside, the typing row (24px) and a little air are enough. (A Mana layout node, not a container.) */
+#chat-rows > node { padding-bottom: 28px; }
+#composer-area { padding: 0; background: var(--system24-border); border: 2px solid transparent; border-radius: 0; }
+/* animosity: the input's outline is #composer-area's own background showing through a clear border, so it can light up (hover only works on a container with an ID). The typing row's empty slot would sit inside the outline; Discord draws the typing row from an overlay of its own. */
+#composer-area:hover { background: var(--param-accent_2); }
+#composer-area > div:not([id]):nth-child(3) { display: none; }
+/* The input's box is rendered by a component, which gives it no position: it is the container without an ID that is not the third child, the empty slot for the typing row. */
+#composer-area > div:not([id]):not(:nth-child(3)) { background: var(--system24-bg-4); border-width: 0; border-radius: 0; }
+#composer-area > div:not([id]):not(:nth-child(3)) > div:nth-child(2) { background: var(--system24-bg-4); border-radius: 0; }
+/* Discord's own 1px outline just inside the panel's, which doubled up into a lighter line along its inner edge. */
+#composer-area > ColorLayer::box { border-width: 0; }
+
+/* "… is typing" sits on the input's top edge; it is moved up into the bottom of the message panel (12px gap, 2px border). Discord paints it from an overlay of its own (root-typing-cover), not from the empty slot it keeps for it in composer-area. */
+#typing-row { position: relative; top: -14px; }
+
+/* Friends page: header, people column and Active Now as panels. */
+#friends-main, #friends-main > div:nth-child(2) { background: transparent; }
+/* The Friends header sits lower than the channel header by the content's top margin; this lines them up. */
+#friends-header { height: 49px; margin-top: -7px; margin-bottom: 12px; }
+#friends-active-now { margin-left: 12px; }
+
+/* Panel labels: system24's names on the panels' top borders, each on a patch of the background that cuts the line. A label is the last child of a container with an ID and stands 8px above and 8px right of the panel's corner: `left` counts from inside the side border, where the panel has one. They are a setting (`@param`). The server rail has none: the window's traffic lights sit on that corner. */
+#sidebar-nav::after,
+#user-panels::after,
+#friends-header::after,
+#friends-tab-panel::after,
+#friends-active-now::after,
+#channel-header::after,
+#member-list-aside::after,
+#forum-page::after,
+#thread-header::after,
+#chat-pane::after,
+#composer-area::after {
+  position: absolute;
+  top: -8px;
+  left: 8px;
+  padding: 0 4px;
+  background: var(--system24-bg-4);
+  opacity: var(--param-labels);
+  color: var(--system24-text-5);
+  font-family: "DM Mono";
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 16px;
+}
+#sidebar-nav::after,
+#friends-header::after,
+#friends-tab-panel::after,
+#friends-active-now::after,
+#channel-header::after,
+#member-list-aside::after,
+#forum-page::after,
+#thread-header::after { left: 6px; }
+#sidebar-nav::after { content: ""; display: none; }   /* no "channels" label: the hotbar shows there */
+#user-panels::after { content: "user"; top: -10px; left: 6px; }
+#friends-header::after { content: "friends"; }
+#friends-tab-panel::after { content: "list"; }
+#friends-active-now::after { content: "activity"; }
+#channel-header::after { content: "channel"; }
+#member-list-aside::after { content: "members"; }
+#chat-pane::after { content: "chat"; }
+#forum-page::after { content: "forum"; }
+#thread-header::after { content: "thread"; }
+#composer-area::after { content: "input"; }
+#chat-pane::after, #composer-area::after { top: -10px; left: 6px; }
+
+/* The row and the frames around the content cut what is inside them at their edges, which is where the top row's panels begin. Their labels reach 6px above. */
+#app-body > div, #app-body > div > div:not([id]), #app-body > div > div:not([id]) > div:not([id]):nth-child(1) { overflow: visible; }
+
+/* APP tag in the member list and OFFICIAL tag in the DM list: accent with dark text. */
+#member-app-tag, #dm-official { background: var(--system24-accent-2); color: var(--system24-text-0); }
+#member-app-tag svg, #dm-official svg { color: var(--system24-text-0); }
+
+/* New-messages bar: a full-width accent strip 8px below the top of the chat, as in system24. */
+/* The banner over the server a newcomer must finish joining ("You must complete a few more steps…"): a panel with the 12px gap under it, its left edge in line with the channel list's (which stands that far into its slot). Its container has no place or ID, so the rule names the component that renders it. */
+PendingGuildMemberNotice > div { border: 2px solid var(--system24-border); margin-bottom: 12px; margin-left: 7.5px; width: auto; flex-shrink: 1; min-width: 0; }
+
+#new-messages-bar-controls { top: 8px; }
+#new-messages-bar-controls::box { background: var(--system24-accent-3); border-radius: 0; }
+#mark-as-read:hover { background: var(--system24-accent-4); }
+
+/* The theme's `white` is dark (it sits on accent fills). The server name over a banner uses it too and has to stay light. */
+#guild-header > div:nth-child(2) > div:nth-child(2) > div:nth-child(2) #mana-text { color: var(--system24-text-1); }
+#guild-header > div:nth-child(3) svg { color: var(--system24-text-1); }
+
+/* animosity: the channel list lights up (last, since a later rule wins). */
+#channel-list-drop:hover, #dm-list-box:hover { border-color: var(--param-accent_2); }
+
+/* Placeholder "customise" button above the server rail. Drawn by the theme only: it shows, but a theme cannot make it do anything yet. */
+/* The button itself is drawn by the background shader (it can hover and toggle); this keeps its spot clear. */
+#rail-nav::before { content: ""; position: absolute; top: -23px; left: 0px; right: 0px; height: 30px; background: transparent; border-width: 0; }
+
+/* Glass panels: the outline is a real border instead of a filled backing, so the
+   robot shows through and hovering lights only the edge (system24's accent border). */
+#friends-header, #friends-tab-panel, #friends-active-now, #channel-header,
+#member-list-aside, #forum-page, #thread-header, #chat-pane, #composer-area, #user-panels {
+  background: rgb(0 0 0 / 50%);
+  border: 2px solid var(--param-border)33;
+}
+#friends-header:hover, #friends-tab-panel:hover, #friends-active-now:hover, #channel-header:hover,
+#member-list-aside:hover, #forum-page:hover, #thread-header:hover, #chat-pane:hover,
+#composer-area:hover, #user-panels:hover {
+  background: rgb(0 0 0 / 50%);
+  border-color: var(--param-accent_2);
+}
+#friends-header::before, #friends-tab-panel::before, #friends-active-now::before, #channel-header::before,
+#member-list-aside::before, #forum-page::before, #thread-header::before, #user-panels::before {
+  background: transparent;
+}
+#chat-pane > div:nth-child(2), #chat-pane > div:nth-child(3) { background: transparent; }
+/* Labels sit on a solid black patch so the line doesn't run through them. */
+#sidebar-nav::after, #user-panels::after, #friends-header::after, #friends-tab-panel::after,
+#friends-active-now::after, #channel-header::after, #member-list-aside::after, #forum-page::after,
+#thread-header::after, #chat-pane::after, #composer-area::after { background: #000000; }
+
+
+
+/* The robot. `sunbird` gives resolution, mouse, time, scale, focused, mouse_down,
+   Discord's events (message, mention, dm, sent, typing, typed, began_typing,
+   voice_changed, in_voice, messages), frame, date and audio. */
+@shader background {
+   fn rot2(a: f32) -> mat2x2f {
+      let c = cos(a); let s = sin(a);
+      return mat2x2f(c, s, -s, c);
+   }
+   fn hash1(x: f32) -> f32 { return fract(sin(x * 91.345) * 47453.5453); }
+   fn hash2(p: vec2f) -> f32 { return fract(sin(dot(p, vec2f(127.1, 311.7))) * 43758.5453); }
+
+   // Outline of a square of half size h, stroke w, all in pixels.
+   fn sq(p: vec2f, h: vec2f, w: f32) -> f32 {
+      let d = abs(p) - h;
+      let o = length(max(d, vec2f(0.0))) + min(max(d.x, d.y), 0.0);
+      return abs(o) - w * 0.5;
+   }
+   // A segment from a to b, stroke w.
+   fn seg(p: vec2f, a: vec2f, b: vec2f, w: f32) -> f32 {
+      let pa = p - a; let ba = b - a;
+      let k = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0);
+      return length(pa - ba * k) - w * 0.5;
+   }
+   // An L-shaped bracket at corner c, arms pointing along dx and dy.
+   fn bracket(p: vec2f, c: vec2f, dx: vec2f, dy: vec2f, len: f32, w: f32) -> f32 {
+      return min(seg(p, c, c + dx * len, w), seg(p, c, c + dy * len, w));
+   }
+   // Envelope of an event: 1 right when it happens, falling off over `dur` seconds.
+   // The event fields are read as seconds since the event (see the debug view).
+   fn env(since: f32, dur: f32) -> f32 {
+      let x = clamp(since / dur, 0.0, 1.0);
+      return (1.0 - x) * (1.0 - x) * step(0.0, since) * step(since, dur);
+   }
+   fn ink(d: f32, aa: f32) -> f32 { return 1.0 - smoothstep(-aa, aa, d); }
+   fn glow(d: f32, r: f32) -> f32 { return exp(-max(d, 0.0) / r); }
+
+   // Seconds since an event, or a looping fake one while the Display Mode plugin previews it.
+   // Half a ring: the lower half when down > 0, the upper half when down < 0.
+   fn arcHalf(q: vec2f, c: vec2f, r: f32, w: f32, down: f32) -> f32 {
+      let d = q - c;
+      if (d.y * down >= 0.0) { return abs(length(d) - r) - w; }
+      return min(length(d - vec2f(r, 0.0)), length(d + vec2f(r, 0.0))) - w;
+   }
+   // A curved horn: a quadratic curve a→b→c in 6 steps, thinning to a point at c.
+   fn horn(q: vec2f, a: vec2f, b: vec2f, c: vec2f, w: f32) -> f32 {
+      var d = 1e9;
+      var prev = a;
+      for (var i = 1; i <= 6; i++) {
+         let t = f32(i) / 6.0;
+         let pt = mix(mix(a, b, t), mix(b, c, t), t);
+         let ww = w * (1.0 - 0.8 * (t - 1.0 / 12.0));
+         d = min(d, seg(q, prev, pt, ww));
+         prev = pt;
+      }
+      return d;
+   }
+   // Signed distance to the closed shape between two curves that share a tip:
+   // a0→a1→tip and b0→b1→tip (quadratic), sampled into a 12-sided polygon.
+   fn cresc(p: vec2f, a0: vec2f, a1: vec2f, b0: vec2f, b1: vec2f, tip: vec2f) -> f32 {
+      var v: array<vec2f, 12>;
+      for (var i = 0; i < 6; i++) {
+         let t = f32(i) / 5.0;
+         v[i] = mix(mix(a0, a1, t), mix(a1, tip, t), t);
+         let u = 1.0 - f32(i) / 5.0;
+         v[6 + i] = mix(mix(b0, b1, u), mix(b1, tip, u), u);
+      }
+      var d = dot(p - v[0], p - v[0]);
+      var sg = 1.0;
+      var j = 11;
+      for (var i = 0; i < 12; i++) {
+         let e = v[j] - v[i];
+         let w = p - v[i];
+         let b = w - e * clamp(dot(w, e) / dot(e, e), 0.0, 1.0);
+         d = min(d, dot(b, b));
+         let c1 = p.y >= v[i].y;
+         let c2 = (p.y < v[j].y);
+         let c3 = (e.x * w.y) > (e.y * w.x);
+         if ((c1 && c2 && c3) || (!c1 && !c2 && !c3)) { sg = -sg; }
+         j = i;
+      }
+      // outside the horn's bounding circle it can only be outside: stops stray rays
+      let cen = (a0 + b0 + tip) / 3.0;
+      let rad = max(max(length(a0 - cen), length(b0 - cen)), max(length(tip - cen), max(length(a1 - cen), length(b1 - cen))));
+      if (length(p - cen) > rad) { sg = 1.0; }
+      return sg * sqrt(d);
+   }
+   // An upside-down question mark, about one unit tall, centered on 0.
+   fn invq(p: vec2f, w: f32) -> f32 {
+      let q = -p;   // draw a "?" and turn it over
+      // the hook: a ring from the left, over the top, round to just below the right
+      let c = vec2f(0.0, -0.2);
+      let r = 0.26;
+      let v = q - c;
+      let an = atan2(v.y, v.x);
+      var d = 1e9;
+      if (an <= 0.7 || an > 3.0) {
+         d = abs(length(v) - r) - w;
+      } else {
+         d = min(length(v - vec2f(-r, 0.0)), length(v - r * vec2f(cos(0.7), sin(0.7)))) - w;
+      }
+      let tail = c + r * vec2f(cos(0.7), sin(0.7));
+      d = min(d, seg(q, tail, vec2f(0.0, 0.14), w * 2.0));
+      d = min(d, seg(q, vec2f(0.0, 0.14), vec2f(0.0, 0.27), w * 2.0));
+      d = min(d, length(q - vec2f(0.0, 0.45)) - w * 1.7);
+      return d;
+   }
+   // Preview 9 plays every reaction in turn, 5 s each.
+   fn pv() -> f32 {
+      let p = sunbird.param.preview;
+      if (p > 8.5) { return 1.0 + floor(sunbird.time / 5.0) % 8.0; }
+      return p;
+   }
+   fn since(field: f32, kind: f32) -> f32 {
+      if (abs(pv() - kind) < 0.5) { return sunbird.time % 5.0; }
+      return field;
+   }
+   fn voiceOn() -> f32 {
+      if (abs(pv() - 8.0) < 0.5) { return 1.0; }
+      return clamp(sunbird.in_voice, 0.0, 1.0);
+   }
+   fn audioIn() -> vec4f {
+      if (abs(pv() - 8.0) < 0.5) {
+         let t = sunbird.time;
+         let beat = pow(0.5 + 0.5 * sin(t * 7.5), 6.0);
+         return clamp(vec4f(0.3 + 0.6 * beat, 0.3 + 0.3 * sin(t * 3.1), 0.25 + 0.25 * sin(t * 5.3 + 1.0), 0.2 + 0.3 * beat), vec4f(0.0), vec4f(1.0));
+      }
+      return sunbird.audio;
+   }
+   // A 0..1 value in two channels that survive an 8-bit buffer.
+   fn packV(v: f32) -> vec2f {
+      let c = clamp(v, 0.0, 0.9999) * 255.0;
+      return vec2f(floor(c) / 255.0, fract(c));
+   }
+   fn unpackV(h: vec2f) -> f32 { return (round(h.x * 255.0) + h.y) / 255.0; }
+   fn placed() -> bool { return px(7.0).y > 0.5; }
+   // Where the robot lives (0..1 of the window) and how big, as last placed.
+   fn homeN() -> vec2f {
+      if (!placed()) { return vec2f(0.5); }
+      let a = px(6.0);
+      return vec2f(unpackV(a.xy), unpackV(a.zw));
+   }
+   fn oldHomeN() -> vec2f {
+      if (!placed()) { return vec2f(0.5); }
+      let a = px(8.0);
+      return vec2f(unpackV(a.xy), unpackV(a.zw));
+   }
+   fn scaleN() -> f32 {
+      if (!placed()) { return 1.0; }
+      return clamp(px(7.0).x * 4.0, 0.6, 2.5);
+   }
+   // 0..1 through the 0.7 s teleport, 1 when there is none.
+   fn tpU() -> f32 {
+      if (!placed()) { return 1.0; }
+      return clamp(ago(px(7.0).zw) / 0.7, 0.0, 1.0);
+   }
+   // 0 while the mouse moves; fades in from 10 s to 15 s of stillness.
+   fn idleLevel() -> f32 {
+      if (sunbird.param.preview > 0.5) { return 0.0; }
+      return smoothstep(5.5, 8.5, ago(sunbird_buffer(vec2f(1.5, 0.5)).zw));
+   }
+   // Best guess at the text caret: the start of the message box plus one step per key
+   // typed since the last send (Discord doesn't tell themes where the caret is).
+   fn caret() -> vec2f {
+      let res = sunbird.resolution;
+      let s = sunbird.scale;
+      var secs = sunbird_buffer(vec2f(5.5, 0.5)).x * 60.0;
+      if (sunbird.param.preview > 0.5) { secs = sunbird.time % 5.0; }
+      let x0 = res.x * 0.29;
+      return vec2f(min(x0 + secs * 45.0 * s, res.x * 0.68), res.y * 0.895);
+   }
+   // Where it wants to look this frame, before smoothing.
+   fn rawAim() -> vec2f {
+      let res = sunbird.resolution;
+      let t = sunbird.time;
+      let home = homeN() * res;
+      var aim = sunbird.mouse;
+      let typE = select(0.0, 1.0, since(sunbird.typing, 5.0) < 9.0);
+      let othE = env(since(sunbird.typing, 6.0), 3.0);
+      let dmE = env(since(sunbird.dm, 1.0), 2.2);
+      aim = mix(aim, vec2f(0.0, 0.0), clamp(dmE * 1.6, 0.0, 1.0));
+      return mix(aim, home, idleLevel());
+   }
+
+   // A time (mod 4096 s) packed into two channels that survive an 8-bit buffer.
+   fn packT(x: f32) -> vec2f {
+      let m = x % 4096.0;
+      return vec2f(floor(m / 16.0) / 255.0, fract(m / 16.0));
+   }
+   fn unpackT(v: vec2f) -> f32 { return round(v.x * 255.0) * 16.0 + v.y * 16.0; }
+   // Seconds since a packed time.
+   // The hotbar button above the server rail (the theme leaves a clear box there).
+   fn btnRect() -> vec4f {
+      let s = sunbird.scale;
+      return vec4f(12.0 * s, 34.5 * s, 80.0 * s, 64.0 * s);
+   }
+   // The character slots, in a row to the right of the button: k = 0 Sentinel, 1 DOOMED.
+   const SLOTS = 2;
+   fn slotRect(k: i32) -> vec4f {
+      let r = btnRect();
+      let w = r.w - r.y;
+      let x0 = r.z + 8.0 * sunbird.scale + f32(k) * (w + 6.0 * sunbird.scale);
+      return vec4f(x0, r.y, x0 + w, r.w);
+   }
+   fn inRect(q: vec2f, r: vec4f) -> bool {
+      return q.x >= r.x && q.x <= r.z && q.y >= r.y && q.y <= r.w;
+   }
+   // Both are saved theme settings, written by the Sentinel plugin's native part.
+   fn hotbarOn() -> bool { return sunbird.param.hb_open > 0.5; }
+   // The character on screen: the one picked from the hotbar, else the setting.
+   fn charNow() -> f32 {
+      return round(sunbird.param.hb_char);
+   }
+   fn inBtn(q: vec2f) -> bool {
+      let r = btnRect();
+      return q.x >= r.x && q.x <= r.z && q.y >= r.y && q.y <= r.w;
+   }
+   fn ago(v: vec2f) -> f32 {
+      var d = (sunbird.time % 4096.0) - unpackT(v);
+      if (d < 0.0) { d += 4096.0; }
+      return d;
+   }
+   fn px(i: f32) -> vec4f { return sunbird_buffer(vec2f(i + 0.5, 0.5)); }
+
+   // Memory kept from frame to frame in the first pixels of the buffer:
+   //   0: smoothed gaze (xy)
+   //   1: last mouse position (xy) and when it last moved (zw)
+   //   2: smoothed press (x), button held last frame (y)
+   //   3: when the button was last released (xy)
+   @fragment
+   fn state(@builtin(position) pos: vec4f) -> @location(0) vec4f {
+      let i = floor(pos.x);
+      let first = sunbird.frame < 3.0;
+      if (pos.y > 1.0 || i > 11.0) { return vec4f(0.0); }
+      let m = sunbird.mouse / sunbird.resolution;
+      if (i > 5.5) {
+         // Moving it: double-click, then keep holding still for 0.8 s; drag outward to set
+         // its size, let go to send it there. Pixels: 6 home, 7 scale/placed/teleport time,
+         // 8 previous home, 9 press/release times, 10 armed/placing, 11 where the hold began.
+         let t = sunbird.time;
+         let down = sunbird.mouse_down > 0.5;
+         let wasDown = px(2.0).y > 0.5;
+         let pressStart = down && !wasDown;
+         let released = !down && wasDown;
+         let p9 = px(9.0);
+         let sinceRelease = ago(p9.zw);
+         let held = ago(p9.xy);
+         let a11 = px(11.0);
+         let anchor = vec2f(unpackV(a11.xy), unpackV(a11.zw));
+         let res = sunbird.resolution;
+         let wasArmed = px(10.0).x > 0.5;
+         let moved = distance(anchor * res, sunbird.mouse) > 30.0 * sunbird.scale;
+         let commit = released && wasArmed && held >= 1.0;
+         let base = 160.0 * sunbird.scale * sunbird.param.robot_size;
+         let drag = distance(anchor * res, sunbird.mouse);
+         if (i < 6.5) {
+            if (commit) { return vec4f(packV(anchor.x), packV(anchor.y)); }
+            return px(6.0);
+         }
+         if (i < 7.5) {
+            let pr = px(7.0);
+            if (commit) {
+               var sc = select(1.0, pr.x * 4.0, pr.y > 0.5);
+               if (drag > 40.0 * sunbird.scale) { sc = clamp(drag / (base * 1.75), 0.6, 2.5); }
+               return vec4f(sc / 4.0, 1.0, packT(t));
+            }
+            return pr;
+         }
+         if (i < 8.5) {
+            if (commit) { let h = homeN(); return vec4f(packV(h.x), packV(h.y)); }
+            return px(8.0);
+         }
+         if (i < 9.5) {
+            if (first) { return vec4f(packT(t + 2000.0), packT(t + 2000.0)); }
+            return vec4f(select(p9.xy, packT(t), pressStart), select(p9.zw, packT(t), released));
+         }
+         if (i < 10.5) {
+            var armed = wasArmed;
+            if (pressStart) {
+               armed = !inBtn(sunbird.mouse);
+               if (hotbarOn()) { for (var k = 0; k < SLOTS; k++) { if (inRect(sunbird.mouse, slotRect(k))) { armed = false; } } }
+            }
+            else if (down && armed && held < 1.0 && moved) { armed = false; }
+            else if (!down) { armed = false; }
+            let placing = armed && down && held >= 1.0;
+            return vec4f(select(0.0, 1.0, armed), select(0.0, 1.0, placing), select(0.0, clamp(held / 1.0, 0.0, 1.0), armed && down), 1.0);
+         }
+         if (pressStart) { return vec4f(packV(m.x), packV(m.y)); }
+         return a11;
+      }
+      if (i < 0.5) {
+         let raw = rawAim() / sunbird.resolution;
+         let k = mix(1.0, 0.025, clamp(sunbird.param.smoothness, 0.0, 1.0));
+         let g = select(mix(px(0.0).xy, raw, k), raw, first);
+         return vec4f(g, 0.0, 1.0);
+      }
+      if (i < 1.5) {
+         let prev = px(1.0);
+         let moved = distance(prev.xy, m) > 0.002 || first;
+         return vec4f(m, select(prev.zw, packT(sunbird.time), moved));
+      }
+      if (i > 4.5) {
+         // seconds spent typing since the last send; the eye walks right with it
+         let prev = px(5.0);
+         var acc = prev.x * 60.0;
+         let typingNow = sunbird.typing < 9.0;
+         if (typingNow) { acc = acc + 1.0 / 60.0; }
+         if (sunbird.sent < 0.2 || sunbird.typing > 12.0 || first) { acc = 0.0; }
+         return vec4f(clamp(acc, 0.0, 60.0) / 60.0, 0.0, 0.0, 1.0);
+      }
+      if (i > 3.5) {
+         // the eye: its own, quicker follow, so it darts ahead of the squares
+         let raw = rawAim() / sunbird.resolution;
+         let k = mix(1.0, 0.09, clamp(sunbird.param.smoothness, 0.0, 1.0));
+         return vec4f(select(mix(px(4.0).xy, raw, k), raw, first), 0.0, 1.0);
+      }
+      if (i < 2.5) {
+         let prev = px(2.0);
+         let held = sunbird.mouse_down;
+         let k = select(0.12, 0.08, held > prev.x);
+         return vec4f(mix(prev.x, held, k), held, 0.0, 1.0);
+      }
+      let prev = px(3.0);
+      let released = px(2.0).y > 0.5 && sunbird.mouse_down < 0.5;
+      return vec4f(select(select(prev.xy, packT(sunbird.time + 2000.0), first), packT(sunbird.time), released), 0.0, 1.0);
+   }
+
+   @fragment
+   fn main(@builtin(position) pos: vec4f) -> @location(0) vec4f {
+      let res = sunbird.resolution;
+      let s = sunbird.scale;
+      let t = sunbird.time;
+      let P = sunbird.param;
+      let red = P.accent_1;
+      let aa = 1.0 * s;
+      var col = vec3f(0.0);
+
+      // ---------- reactions (preview kinds: 1 DM, 2 ping, 3 message, 4 sent, 5 you typing,
+      // 6 someone typing, 7 join/leave call, 8 in a call with sound) ----------
+      let dmE = env(since(sunbird.dm, 1.0), 2.2);
+      let menE = env(since(sunbird.mention, 2.0), 1.6);
+      let msgE = env(since(sunbird.message, 3.0), 0.6);
+      let sentS = since(sunbird.sent, 4.0);
+      let sentE = env(sentS, 1.0);
+      let othE = env(since(sunbird.typing, 6.0), 3.0);
+      let vcE = env(since(sunbird.voice_changed, 7.0), 1.5);
+      let inVoice = voiceOn();
+      let idle = idleLevel();
+      let focus = 1.0 - idle;
+      let awake = 0.35 + 0.65 * focus;
+      let press = px(2.0).x;                         // eased 0..1 while held
+      let relS = ago(px(3.0).xy);                    // seconds since release
+      let relE = env(relS, 0.7);
+
+      // ---------- where it looks (smoothed by the state pass) ----------
+      // where it lives, how big, and the teleport between places
+      let tu = tpU();
+      let isDoom = charNow() > 0.5;
+      let early = tu < 0.4 && !isDoom;
+      let home = select(homeN(), oldHomeN(), early) * res;
+      var vis = 1.0;
+      var fuse = 0.0;
+      if (!isDoom) {
+         vis = select(smoothstep(0.45, 0.6, tu), 1.0 - smoothstep(0.1, 0.38, tu), tu < 0.4);
+         fuse = select(1.0 - smoothstep(0.45, 0.7, tu), smoothstep(0.0, 0.35, tu), tu < 0.4);
+      } else {
+         vis = 1.0 - (smoothstep(0.0, 0.08, tu) - smoothstep(0.92, 1.0, tu));
+      }
+      let aim = sunbird_buffer(vec2f(0.5, 0.5)).xy * res;
+      let toT = aim - home;
+      let dist = length(toT);
+      let dir = select(vec2f(0.0), toT / max(dist, 1e-3), dist > 1e-3);
+      let look = clamp(toT / (res * 0.5), vec2f(-1.2), vec2f(1.2));
+      let edge = smoothstep(0.45, 1.0, length(look));
+      let cur = P.curiosity;
+      let size = 160.0 * s * P.robot_size * scaleN();
+
+      // the body leans a fixed step toward the cursor and stays there, anchored to the center
+      let lean = dir * 75.0 * s * cur * smoothstep(0.0, res.y * 0.45, dist);
+      // a small startle: one quick jolt that settles, not a shake
+      let jolt = vec2f(sin(t * 30.0), cos(t * 26.0)) * menE * menE * 2.0 * s
+               + vec2f(-1.0, -1.0) * dmE * dmE * 6.0 * s;
+      let shake = jolt;
+      let nod = vec2f(0.0, sin(clamp(sentS, 0.0, 1.0) * 6.283) * 14.0 * s) * sentE;
+      let body = home + lean + shake + nod;
+      // no resting angle: it turns only with the cursor's side, a little more near the edges
+      let tilt = look.x * (0.1 + 0.12 * edge) * cur - dmE * 0.1;
+
+      // blink every few seconds, quick; double-blink sometimes
+      let bi = floor(t / 4.3);
+      let bt = t - bi * 4.3 - 3.5 * hash1(bi);
+      var blink = 1.0 - (smoothstep(0.0, 0.06, bt) - smoothstep(0.08, 0.16, bt));
+      // asleep: no blinking, the eye is shut instead
+      blink = mix(blink, 1.0, idle);
+      let breath = sin(t * 1.25);
+      let face = 0;
+      // surprise opens wide, held click and someone typing squint
+      let open = 1.0 + 0.15 * dmE + 0.18 * menE + 0.05 * msgE - 0.22 * press + 0.12 * relE - 0.15 * othE;
+
+      let a = audioIn();
+      let level = clamp(max(a.x, max(a.y, max(a.z, a.w))), 0.0, 1.0);
+
+      let p = pos.xy;
+
+      // ---------- background ----------
+      if (P.grid > 0.5) {
+         // the grid drifts a little with the cursor; dots near it swell and brighten
+         let g = 28.0 * s;
+         let gm = sunbird_buffer(vec2f(0.5, 0.5)).xy * res;
+         let gp = p - (gm - res * 0.5) * 0.06;
+         let cell = gp - (floor(gp / g) + 0.5) * g;
+         let near = exp(-distance(p, sunbird.mouse) / (300.0 * s));
+         let rad = (1.2 + 1.8 * near) * s;
+         col += red * ink(length(cell) - rad, aa) * (0.14 + 0.75 * near) * awake;
+      }
+
+      // ---------- the robot ----------
+      var d = 1e9;   // nearest stroke, for the glow
+      var lit = 0.0;
+
+      // outer frame brackets, wider when startled
+      let bw = 6.0 * s;
+      let spread = (1.0 - 0.55 * fuse) * 1.0 + 0.06 * dmE + 0.08 * menE + 0.1 * level * inVoice - 0.05 * press + 0.06 * relE;
+      let bp = rot2(tilt * 0.12) * (p - (home + lean * 0.3 + shake * 0.5));
+      let bx = size * 2.1 * spread;
+      let by = size * 1.45 * spread;
+      let bl = size * 0.55;
+      var db = bracket(bp, vec2f(-bx, -by), vec2f(1.0, 0.0), vec2f(0.0, 1.0), bl, bw);
+      db = min(db, bracket(bp, vec2f(bx, -by), vec2f(-1.0, 0.0), vec2f(0.0, 1.0), bl, bw));
+      db = min(db, bracket(bp, vec2f(-bx, by), vec2f(1.0, 0.0), vec2f(0.0, -1.0), bl, bw));
+      db = min(db, bracket(bp, vec2f(bx, by), vec2f(-1.0, 0.0), vec2f(0.0, -1.0), bl, bw));
+      d = min(d, db);
+      lit = max(lit, ink(db, aa) * 0.85);
+
+      // three nested squares; inner ones travel further and turn more (parallax)
+      for (var i = 0; i < 3; i++) {
+         let k = f32(i);
+         let travel = (0.1 + 0.22 * k) * cur;
+         let c = mix(body + dir * min(dist, res.y * 0.5) / (res.y * 0.5) * size * travel, body, fuse);
+         let ang = tilt * (1.0 + 0.35 * k);
+         var q = rot2(ang) * (p - c);
+         let h0 = mix(size * (1.0 - 0.27 * k), size * 0.5, fuse);
+         let hh = h0 * mix(1.0, open, 0.4 + 0.3 * k);
+         // the inner two blink (squash on one axis)
+         let bl2 = select(1.0, max(blink, 0.06), i > 0);
+         q.y = q.y / bl2;
+         let w = (7.0 - 2.0 * k) * s;
+         let pulse = (1.0 + 0.08 * level * inVoice * (3.0 - k)) * (1.0 + 0.012 * idle * sin(t * 1.25 - k * 0.5));
+         let ds = sq(q, vec2f(hh * pulse), w) * min(bl2, 1.0);
+         d = min(d, ds);
+         lit = max(lit, ink(ds, aa));
+         // cat ears on the outer square for :3 and owo
+         if (i == 0 && (face == 1)) {
+            let e = hh * pulse;
+            var de = 1e9;
+            for (var sd = -1.0; sd < 2.0; sd += 2.0) {
+               let a0 = vec2f(sd * e * 0.45, -e);
+               let a1 = vec2f(sd * e * 0.72, -e * 1.42);
+               let a2 = vec2f(sd * e * 0.98, -e);
+               de = min(de, min(seg(q, a0, a1, w), seg(q, a1, a2, w)));
+            }
+            d = min(d, de);
+            lit = max(lit, ink(de, aa));
+         }
+      }
+
+      // crosshair through the eye, long arms past the squares like the sketch
+      // the eye follows its own aim, further and quicker than the squares
+      let eAim = px(4.0).xy * res - body;
+      let eDist = length(eAim);
+      let eDir = select(vec2f(0.0), eAim / max(eDist, 1e-3), eDist > 1e-3);
+      let ec = body + eDir * min(eDist, res.y * 0.5) / (res.y * 0.5) * size * 0.75 * cur;
+      let eLook = clamp(eAim.x / (res.x * 0.5), -1.2, 1.2);
+      let ca = eLook * 0.2 * cur - dmE * 0.1;
+      let cq = rot2(ca) * (p - ec);
+      let arm = (1.0 - fuse) * size * (1.45 + 0.08 * dmE) * mix(1.0, open, 0.5) * (1.0 - idle);
+      let cw = 5.0 * s;
+      var dc = seg(cq, vec2f(-arm, 0.0), vec2f(arm, 0.0), cw);
+      dc = min(dc, seg(cq, vec2f(0.0, -arm * max(blink, 0.1)), vec2f(0.0, arm * max(blink, 0.1)), cw));
+      // pupil dot
+      let twoEyes = face >= 6 && face <= 8;
+      let pr = (13.0 + 4.0 * menE + 3.0 * dmE + 4.0 * press) * s * max(blink, 0.35) * (1.0 - idle);
+      if (!twoEyes) { dc = min(dc, length(cq) - pr); }
+      // asleep: a shut eye, one short line
+      let shut = size * 0.16 * idle;
+      if (idle > 0.01 && !twoEyes) { dc = min(dc, seg(cq, vec2f(-shut, 0.0), vec2f(shut, 0.0), cw * 0.8)); }
+      // the face (emoticon setting), drawn with the eye
+      let u = size * 0.24;
+      let fw = cw * 1.1;
+      let my = u * 1.35;
+      var df = 1e9;
+      if (face == 1) {
+         // the 3 on its side, bumps facing down: two small lower arcs
+         df = min(arcHalf(cq, vec2f(-u * 0.5, my), u * 0.5, fw, 1.0), arcHalf(cq, vec2f(u * 0.5, my), u * 0.5, fw, 1.0));
+      } else if (face == 2) {
+         df = arcHalf(cq, vec2f(0.0, my - u * 0.5), u, fw, 1.0);
+      } else if (face == 3) {
+         df = min(arcHalf(cq, vec2f(0.0, my - u * 0.4), u * 1.1, fw, 1.0), seg(cq, vec2f(-u * 1.1, my - u * 0.4), vec2f(u * 1.1, my - u * 0.4), fw));
+      } else if (face == 4) {
+         df = arcHalf(cq, vec2f(0.0, my + u * 0.6), u, fw, -1.0);
+      } else if (face == 5) {
+         df = abs(length(cq - vec2f(0.0, my)) - u * 0.55 * (1.0 - 0.4 * idle)) - fw;
+      } else if (face >= 6 && face <= 8) {
+         df = seg(cq, vec2f(-u * 0.7, my), vec2f(u * 0.7, my), fw);
+      }
+      if (twoEyes) {
+         let ex = u * 1.4;
+         let ey = -u * 0.3;
+         var dk = 1e9;
+         for (var sd = -1.0; sd < 2.0; sd += 2.0) {
+            let o = vec2f(sd * ex, ey);
+            let qq = cq - o;
+            var de2 = 1e9;
+            if (idle > 0.5 || face == 8) {
+               de2 = seg(qq, vec2f(-u * 0.5, 0.0), vec2f(u * 0.5, 0.0), fw);
+            } else if (face == 6) {
+               // > <
+               de2 = min(seg(qq, vec2f(-sd * u * 0.45, -u * 0.45), vec2f(sd * u * 0.4, 0.0), fw),
+                         seg(qq, vec2f(sd * u * 0.4, 0.0), vec2f(-sd * u * 0.45, u * 0.45), fw));
+            } else if (face == 7) {
+               // ^ ^
+               de2 = min(seg(qq, vec2f(-u * 0.5, u * 0.3), vec2f(0.0, -u * 0.3), fw),
+                         seg(qq, vec2f(0.0, -u * 0.3), vec2f(u * 0.5, u * 0.3), fw));
+            } else {
+               // o o
+               de2 = abs(length(qq) - u * 0.45 * max(blink, 0.2)) - fw;
+            }
+            dk = min(dk, de2);
+         }
+         df = min(df, dk);
+      }
+
+      d = min(d, dc);
+      lit = max(lit, ink(dc, aa));
+
+      // ---------- character: DOOMED ----------
+      var doomFill = 0.0;
+      if (charNow() > 0.5) {
+         d = 1e9;
+         lit = 0.0;
+         let breathe = 1.0 + 0.012 * idle * breath;
+         let H = size * 1.25 * breathe * spread;
+         let dq = rot2(tilt * 0.6) * (p - body);
+         let aq = abs(dq);
+         // outer frame: sides bow inward, the corners flare out to points
+         let bow = H * 0.16;
+         // the bow only exists along the sides; past the corners it flattens out
+         let ny = min(abs(aq.y) / H, 1.0);
+         let nx = min(abs(aq.x) / H, 1.0);
+         let fx = aq.x - (H - bow * (1.0 - ny * ny));
+         let fy = aq.y - (H - bow * (1.0 - nx * nx));
+         let frame = max(fx, fy);
+         doomFill = smoothstep(aa, -aa, frame);
+         col *= 1.0 - doomFill;   // black inside
+         var dfr = abs(frame) - 5.0 * s;
+         // horns, traced from the reference (frame half-size = 1, mirrored on x)
+         let hq = vec2f(aq.x, dq.y) / H;
+         var hs = 1e9;
+         // big horns on top, sweeping in to points
+         hs = min(hs, cresc(hq, vec2f(0.78, -0.84), vec2f(0.77, -1.24), vec2f(0.53, -0.84), vec2f(0.57, -1.22), vec2f(0.44, -1.32)));
+         // small horns either side of the top middle
+         hs = min(hs, cresc(hq, vec2f(0.06, -0.8), vec2f(0.2, -0.99), vec2f(0.2, -0.8), vec2f(0.26, -1.0), vec2f(0.26, -1.14)));
+         // curls off the upper and lower corners
+         hs = min(hs, cresc(hq, vec2f(0.82, -0.5), vec2f(1.08, -0.58), vec2f(0.82, -0.7), vec2f(1.17, -0.69), vec2f(1.24, -0.6)));
+         hs = min(hs, cresc(hq, vec2f(0.82, 0.57), vec2f(1.1, 0.64), vec2f(0.82, 0.79), vec2f(1.17, 0.77), vec2f(1.24, 0.67)));
+         // big horns underneath, curving in to points by the middle
+         hs = min(hs, cresc(hq, vec2f(0.37, 0.84), vec2f(0.37, 1.23), vec2f(0.66, 0.84), vec2f(0.5, 1.29), vec2f(0.19, 1.33)));
+         let cres = max(hs * H, -frame);   // only the part outside the frame
+         let hin = smoothstep(aa, -aa, cres);
+         doomFill = max(doomFill, hin);
+         col *= 1.0 - hin;
+         let dh = abs(cres) - 4.0 * s;
+         dfr = min(dfr, dh);
+         // double inner square and the diamond inside it
+         let hi = H * 0.74;
+         // the inner square ring drifts a little toward the cursor, half as far as the eye
+         let mq = rot2(ca * 0.3) * (dq - (ec - body) * 0.22);
+         let amq = abs(mq);
+         let dsq = min(sq(mq, vec2f(hi), 4.0 * s), sq(mq, vec2f(hi * 0.9), 2.5 * s));
+         // the diamond drifts on its own, a bit further than the square ring
+         let dmq = abs(rot2(ca * 0.5) * (dq - (ec - body) * 0.34));
+         let ddi = abs((dmq.x + dmq.y) - hi * 0.9) * 0.7071 - 2.5 * s;
+         var dd = min(dfr, min(dsq, ddi));
+         // little upside-down question marks drifting up behind it
+         var bgq = 0.0;
+         if (amq.x < hi * 0.9 && amq.y < hi * 0.9) {
+            let cs = size * 0.2;
+            let gp = (p - body) + vec2f(0.0, t * 18.0 * s);   // upright, whatever the frame does
+            let cell = gp - (floor(gp / cs) + 0.5) * cs;
+            let dqs = invq(cell / (cs * 0.55), 0.05) * cs * 0.55;
+            bgq = ink(dqs, aa) * 0.45;
+         }
+         // the big one in the middle is the eye: it leans toward the cursor
+         let eo = (ec - body) * 0.6;   // leads past the diamond toward the cursor
+         let es = size * 0.62 * mix(1.0, open, 0.5) * mix(1.0, 0.85, idle);
+         let dbig = invq(rot2(ca) * (dq - eo) / es, 0.06) * es;
+         let eyeLit = mix(1.0, 0.35, idle);
+         d = min(dd, dbig);
+         lit = max(max(ink(dd, aa), bgq), ink(dbig, aa) * eyeLit);
+      }
+
+      // "!" over its head on a DM or a ping
+      let ex = max(dmE, menE);
+      if (ex > 0.01) {
+         let top = body + vec2f(size * 0.0, -size * 1.75 - 20.0 * s * (1.0 - ex));
+         let de = min(seg(p, top - vec2f(0.0, 46.0 * s), top - vec2f(0.0, 12.0 * s), 9.0 * s),
+                      length(p - top) - 5.0 * s);
+         lit = max(lit, ink(de, aa) * clamp(ex * 3.0, 0.0, 1.0));
+         d = min(d, de);
+      }
+
+      // sound ring: 64 bars around the head while in a call, from the audio levels
+      if (P.visualiser > 0.5) {
+         let rp = p - body;
+         let r = length(rp);
+         let an = atan2(rp.y, rp.x);
+         let n = 64.0;
+         let idx = floor((an / 6.2831853 + 0.5) * n);
+         let mid = (idx + 0.5) / n * 6.2831853 - 3.14159265;
+         let band = a[i32(idx) % 4];
+         let wob = 0.5 + 0.5 * sin(idx * 1.7);
+         let hgt = (4.0 + 90.0 * band * (0.6 + 0.4 * wob) * inVoice) * s;
+         let r0 = size * 1.75;
+         let along = abs(sin(an - mid)) * r;
+         let dr = max(abs(r - r0 - hgt * 0.5) - hgt * 0.5, along - 2.0 * s);
+         lit = max(lit, ink(dr, aa) * (0.25 + 0.75 * band * inVoice) * (0.4 + 0.6 * inVoice));
+         d = min(d, dr + 4.0 * s);
+      }
+
+      // releasing the mouse sends a quick ring out from the eye
+      if (relE > 0.01) {
+         let rr = size * (0.4 + (1.0 - relE) * 1.6);
+         var dq = abs(length(p - ec) - rr) - 2.5 * s * relE;
+         if (charNow() > 0.5) {
+            // DOOMED: a square pulse, turned with the frame
+            let v = abs(rot2(tilt * 0.6) * (p - ec));
+            dq = abs(max(v.x, v.y) - rr * 0.9) - 3.5 * s * relE;
+         }
+         lit = max(lit, ink(dq, aa) * relE * 0.8);
+      }
+
+      // a ring flares out on joining or leaving a call
+      if (vcE > 0.01) {
+         let rr = size * (1.2 + (1.0 - vcE) * 2.5);
+         let dv = abs(length(p - body) - rr) - 3.0 * s;
+         lit = max(lit, ink(dv, aa) * vcE);
+      }
+
+      let gl = (glow(d, 22.0 * s) * 0.35 + glow(d, 90.0 * s) * 0.12) * P.robot_glow * (1.0 + 0.25 * idle * breath);
+      let flash = 1.0 + 0.3 * menE + 0.25 * dmE + 0.15 * msgE + 0.25 * press + 0.5 * relE;
+      col += red * (lit + gl) * awake * flash * vis;
+      doomFill = doomFill * vis;
+      let newHome = homeN() * res;
+      if (!isDoom && tu > 0.5 && tu < 1.0) {
+         // arriving: a shockwave of rings
+         let sw = (tu - 0.5) / 0.5;
+         for (var j = 0; j < 3; j++) {
+            let rr = size * (0.4 + sw * 2.6 - f32(j) * 0.35);
+            if (rr > 0.0) {
+               let dsw = abs(length(p - newHome) - rr) - (3.0 - f32(j)) * s;
+               col += red * (ink(dsw, aa) + glow(dsw, 14.0 * s) * 0.4) * (1.0 - sw) * (1.0 - 0.25 * f32(j));
+            }
+         }
+      }
+      if (isDoom && tu > 0.04 && tu < 0.96) {
+         // DOOMED is gone; a sphere travels the straight line to the new place
+         let sp = mix(oldHomeN() * res, newHome, smoothstep(0.08, 0.92, tu));
+         let dsp = length(p - sp) - size * 0.14;
+         col += red * (ink(dsp, aa) * 0.9 + glow(dsp, 20.0 * s) * 0.6);
+      }
+      let chg = px(10.0).z;
+      if (chg > 0.02 && px(10.0).y < 0.5) {
+         // charging: an arc fills around the cursor over 1.5 s
+         let q = p - sunbird.mouse;
+         let ang = fract(atan2(q.x, -q.y) / 6.2831853 + 1.0);
+         let dr = abs(length(q) - 22.0 * s) - 2.0 * s;
+         col += red * ink(dr, aa) * select(0.15, 0.9, ang < chg);
+      }
+      if (px(10.0).y > 0.5) {
+         // placing: a marker where it will go, a ring for how big it will be
+         let a11 = px(11.0);
+         let an = vec2f(unpackV(a11.xy), unpackV(a11.zw)) * res;
+         let rr = max(distance(an, sunbird.mouse), 8.0 * s);
+         let dm = min(abs(length(p - an) - rr) - 1.5 * s, length(p - an) - 5.0 * s);
+         col += red * (ink(dm, aa) * 0.8 + glow(dm, 10.0 * s) * 0.3) * (0.6 + 0.4 * sin(t * 8.0));
+      }
+      // DOOMED's infill: see-through black laid over the glow, strokes stay bright
+      col *= 1.0 - doomFill * 0.85 * (1.0 - clamp(lit * 1.5, 0.0, 1.0));
+      // the face: black strokes with their own red glow, so it reads over the lines
+      if (df < 60.0 * s) {
+         let fGlow = glow(df - 2.0 * s, 9.0 * s);
+         col += red * fGlow * 1.1 * awake;
+         col *= 1.0 - ink(df, aa);
+      }
+
+      // ---------- debug: one bar per value, 10px per unit, ticks every second ----------
+      // vignette keeps the edges AMOLED black
+      let vg = 1.0 - smoothstep(0.55, 1.1, length((p - res * 0.5) / res * 1.6));
+      col *= vg;
+
+      // DOOMED: a ring around the whole window keeps copying itself inward,
+      // each copy shrinking, thinning and fading
+      if (charNow() > 0.5) {
+         let sc = p - res * 0.5;
+         var tun = 0.0;
+         // 7 copies, one every ~0.55 s, each gone in ~3.85 s;
+         // copy 7 is the one that stays put at the edge
+         for (var i = 0; i < 8; i++) {
+            var f = fract(t * 0.26 + f32(i) / 7.0);
+            if (i == 7) { f = 0.0; }
+            let half = (res * 0.5 - 6.0 * s) * (1.0 - 0.28 * f);
+            let bq = abs(sc) - half;
+            let db = abs(max(bq.x, bq.y));   // square corners
+            let w = 5.0 * s * (1.0 - f) + 0.6 * s;
+            let fade = pow(1.0 - f, 4.0);
+            tun = max(tun, ink(db - w, aa) * fade);   // flat line, no soft edge
+         }
+         // painted over, not added: a solid, dimmer red
+         let dark = red * 0.38 * (1.0 - 0.5 * idle);
+         col = mix(col, dark, clamp(tun, 0.0, 1.0) * awake);
+      }
+
+      if (false) {
+         var vals = array<f32, 14>(sunbird.message, sunbird.mention, sunbird.dm, sunbird.sent,
+            sunbird.typing, sunbird.typed, sunbird.began_typing, sunbird.voice_changed,
+            sunbird.in_voice, sunbird.messages, idle * 10.0, press * 10.0, level,
+            fract(sunbird.date.w));
+         let row = i32(floor((p.y - 160.0 * s) / (14.0 * s)));
+         if (row >= 0 && row < 14 && p.x > 560.0 * s) {
+            let v = vals[row];
+            let x = (p.x - 560.0 * s) / (10.0 * s);
+            let fy = fract((p.y - 160.0 * s) / (14.0 * s));
+            if (fy < 0.7) {
+               let on = step(x, min(v, 80.0));
+               let tick = step(fract(x), 0.08);
+               col = mix(col, vec3f(1.0, 1.0, 0.2) * (0.3 + 0.7 * on) * (1.0 - 0.6 * tick), 0.9);
+               if (v < 0.0) { col = vec3f(0.2, 0.4, 1.0); }
+            }
+         }
+      }
+
+      // the hotbar button: gray, red on hover, solid red when on
+      {
+         let r = btnRect();
+         let c = (r.xy + r.zw) * 0.5;
+         let hb = (r.zw - r.xy) * 0.5;
+         let q = abs(p - c) - hb;
+         let box = max(q.x, q.y);
+         if (box <= 0.0) {
+            let on = hotbarOn();
+            let hov = inBtn(sunbird.mouse);
+            let gray = vec3f(0.42);
+            let red = vec3f(223.0 / 255.0, 0.0, 0.0);   // #DF0000
+            let lineC = select(P.border * 0.2 + vec3f(0.06), red, hov || on);
+            let iconC = select(select(gray, red, hov), vec3f(0.0), on);
+            // clear inside unless on, when it fills red
+            if (on) { col = red; }
+            // 2px border, inside the box's own edge
+            if (box > -2.0 * s) { col = select(mix(col, lineC, 0.5), lineC, hov || on); }
+            // the icon: three bars
+            let ip = p - c;
+            for (var k = -1; k <= 1; k++) {
+               let bq = abs(ip - vec2f(0.0, f32(k) * 6.0 * s)) - vec2f(9.0 * s, 1.25 * s);
+               if (max(bq.x, bq.y) < 0.0) { col = iconC; }
+            }
+         }
+      }
+
+      // the character slots, shown while the button is on
+      if (hotbarOn()) {
+         let red = vec3f(223.0 / 255.0, 0.0, 0.0);
+         let cur = i32(charNow());
+         for (var k = 0; k < SLOTS; k++) {
+            let r = slotRect(k);
+            let c = (r.xy + r.zw) * 0.5;
+            let hb = (r.zw - r.xy) * 0.5;
+            let q = abs(p - c) - hb;
+            let box = max(q.x, q.y);
+            if (box <= 0.0) {
+               let sel = k == cur;
+               let hov = inRect(sunbird.mouse, r);
+               let lineC = select(P.border * 0.2 + vec3f(0.06), red, hov || sel);
+               let iconC = select(select(vec3f(0.42), red, hov), vec3f(0.0), sel);
+               if (sel) { col = red; }
+               if (box > -2.0 * s) { col = select(mix(col, lineC, 0.5), lineC, hov || sel); }
+               let ip = (p - c) / s;
+               var di = 1e9;
+               if (k == 0) {
+                  // Sentinel: a square ring with a dot
+                  let a = abs(ip);
+                  di = min(abs(max(a.x, a.y) - 7.0) - 1.25, length(ip) - 2.5);
+               } else {
+                  // DOOMED: the ¿
+                  di = invq(ip / 18.0, 0.07) * 18.0;
+               }
+               if (di < 0.0) { col = iconC; }
+            }
+         }
+      }
+
+      return vec4f(col, 1.0);
+   }
+}
