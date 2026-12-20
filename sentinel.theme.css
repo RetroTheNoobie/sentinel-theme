@@ -21,6 +21,11 @@
  * @param hb_char number 0 0..2 hotbar only: do not change here
  * @param hb_open switch off hotbar only: do not change here (open)
  */
+/* Character palettes (accent_1..5), read by the Sentinel Display plugin when a hotbar slot is picked.
+   sentinel-palette 0: #ff0000 #df0000 #bf0000 #9f0000 #800000
+   sentinel-palette 1: #ff0000 #df0000 #bf0000 #9f0000 #800000
+   sentinel-palette 2: #e8eef1 #c7d0d5 #9ba7ae #7f8b92 #5f6a71
+*/
 
 /* Let the robot through: the base layers go clear, panels stay dark glass. */
 :root {
