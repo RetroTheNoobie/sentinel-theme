@@ -18,6 +18,8 @@
  * @param grid switch on background dot grid
  * @param smoothness number 0.5 0..1 robot: smoothness (how slowly it follows)
  * @param preview number 9 0..9 loop a reaction: 1 DM, 2 ping, 3 message, 4 sent, 5 you typing, 6 someone typing, 7 call join, 8 in call, 9 all
+ * @param hb_char number 0 0..2 hotbar only: changes here are undone
+ * @param hb_open switch off hotbar only: changes here are undone (open)
  */
 /* Character palettes (accent_1..5), read by the Sentinel Display plugin when a hotbar slot is picked.
    sentinel-palette 0: #ff0000 #df0000 #bf0000 #9f0000 #800000
@@ -1139,15 +1141,10 @@ PendingGuildMemberNotice > div { border: 2px solid var(--system24-border); margi
       return q.x >= r.x && q.x <= r.z && q.y >= r.y && q.y <= r.w;
    }
    // Both are saved theme settings, written by the Sentinel plugin's native part.
-   // Hotbar state, written here by the Sentinel Display plugin (not a setting, so it can't be
-   // changed from Sunbird's menu). HB_SLOTS is how many characters there are.
-   const HB_OPEN: f32 = 0.0;
-   const HB_CHAR: f32 = 0.0;
-   const HB_SLOTS: f32 = 3.0;
-   fn hotbarOn() -> bool { return HB_OPEN > 0.5; }
+   fn hotbarOn() -> bool { return sunbird.param.hb_open > 0.5; }
    // The character on screen: the one picked from the hotbar, else the setting.
    fn charNow() -> f32 {
-      return round(HB_CHAR);
+      return round(sunbird.param.hb_char);
    }
    fn inBtn(q: vec2f) -> bool {
       let r = btnRect();
