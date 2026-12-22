@@ -1,0 +1,161 @@
+// sentinel-drone 1
+// name: Godotrix
+// order: 3
+// palette: #2ed2d4 #26b0b2 #1f8e90 #18706f #115250
+//@funcs
+   const IS_DOOM = false;
+   // ---------- Godotrix's head ----------
+   // Flat 2D with painted depth, like Unithor: a black, faceted head (plates, with a notch in
+   // the top like Godot's logo), its plates catching a little light on their upper edges; a
+   // thick teal ring round dark red glass, holding a teal gear.
+   //   same arguments as unithorHead. Draws its own outline (no round rim).
+   // Signed distance to a mirrored polygon: V holds its x >= 0 half, from a point on the mirror
+   // line round to another; the closing edge along the mirror line only counts for inside/outside.
+   fn godPoly(p0: vec2f, V0: array<vec2f, 14>, n: i32) -> f32 {
+      var V = V0;
+      let p = vec2f(abs(p0.x), p0.y);
+      var d = 1e9;
+      var s = 1.0;
+      var j = n - 1;
+      for (var i = 0; i < n; i++) {
+         let e = V[j] - V[i];
+         let w = p - V[i];
+         if (i != 0) {
+            let b = w - e * clamp(dot(w, e) / dot(e, e), 0.0, 1.0);
+            d = min(d, dot(b, b));
+         }
+         let c1 = p.y >= V[i].y;
+         let c2 = p.y < V[j].y;
+         let c3 = e.x * w.y > e.y * w.x;
+         if ((c1 && c2 && c3) || (!c1 && !c2 && !c3)) { s = -s; }
+         j = i;
+      }
+      return s * sqrt(d);
+   }
+   // From Retro's lineart, in units of the head (the visor's centre at 0, y down).
+   // The head: plates, with a notch in the top and tabs along the bottom.
+   fn godShape(p: vec2f) -> f32 {
+      return godPoly(p, array<vec2f, 14>(
+         vec2f(0.000, -0.964), vec2f(0.151, -1.201), vec2f(0.614, -1.028), vec2f(0.600, -0.755),
+         vec2f(0.835, -0.769), vec2f(1.043, -0.339), vec2f(0.835, -0.142), vec2f(0.849, 0.093),
+         vec2f(0.781, 0.326), vec2f(0.524, 0.453), vec2f(0.457, 0.574), vec2f(0.208, 0.650),
+         vec2f(0.168, 0.545), vec2f(0.000, 0.564)), 14);
+   }
+   // The blue ears and jaw, behind the head.
+   fn godJaw(p: vec2f) -> f32 {
+      return godPoly(p, array<vec2f, 14>(
+         vec2f(0.000, -0.153), vec2f(0.841, -0.153), vec2f(0.951, -0.136), vec2f(0.970, 0.123),
+         vec2f(0.897, 0.391), vec2f(0.662, 0.407), vec2f(0.557, 0.512), vec2f(0.462, 0.601),
+         vec2f(0.354, 0.674), vec2f(0.205, 0.723), vec2f(0.000, 0.745),
+         vec2f(0.0), vec2f(0.0), vec2f(0.0)), 11);
+   }
+   fn godGear(lp: vec2f, px2: f32) -> vec2f {
+      // (gear coverage, centre hole coverage), in gear units: teeth reach 1
+      let r = length(lp);
+      let a = atan2(lp.y, lp.x);
+      let f = abs(fract(a * 9.0 / 6.28318 + 0.5) - 0.5);      // 0 mid-tooth
+      let tooth = smoothstep(0.24, 0.2, f);
+      let outer = mix(0.78, 1.0, tooth);
+      return vec2f(smoothstep(px2, -px2, r - outer), smoothstep(px2, -px2, r - 0.3));
+   }
+   // the whole head turns a little toward where it looks: foreshortened along that direction
+   fn godWarp(u0: vec2f, look: vec2f) -> vec2f {
+      let ol = length(look);
+      if (ol < 0.001) { return u0; }
+      let dir = look / ol;
+      let al = dot(u0, dir);
+      return u0 - dir * al + dir * al / (1.0 - 0.15 * ol * ol);
+   }
+   fn godotrixHead(v: vec2f, R: f32, look: vec2f, idle: f32, blink: f32, aa: f32, t: f32) -> vec4f {
+      let px = aa / R;
+      // the whole head turns a little toward where it looks: foreshortened along that direction
+      let u = godWarp(v / R, look);
+      if (dot(u, u) > 1.8) { return vec4f(0.0); }
+      let sd = godShape(u);
+      // the ears and jaw sit further back, so they lag behind as it turns
+      let uj = u + look * 0.06;
+      let sj = godJaw(uj);
+      if (min(sd, sj) > 2.0 * px) { return vec4f(0.0); }
+      let awake = 1.0 - idle;
+      let lightDir = normalize(vec2f(-0.55, -0.83));
+      // Lit in 3D: each surface gets a normal from a bevel round its outline (the plates' edges
+      // roll off) and a gentle dome (the head is round), whose middle moves the way it turns;
+      // the light stays put, so the shading slides across it as it looks around.
+      let L = normalize(vec3f(-0.5, -0.75, 0.7));
+      let H = normalize(L + vec3f(0.0, 0.0, 1.0));
+      let dc = look * 0.3;
+      let e = 0.004;
+
+      // the ears and jaw: light blue
+      let gj = vec2f(godJaw(uj + vec2f(e, 0.0)) - sj, godJaw(uj + vec2f(0.0, e)) - sj) / e;
+      let tj = pow(clamp(1.0 + sj / 0.06, 0.0, 1.0), 1.5);
+      let nj = normalize(vec3f(gj * tj * 1.6 + (uj - dc) * 0.45, 1.0));
+      let dj = max(dot(nj, L), 0.0);
+      var jc = vec3f(0.36, 0.62, 0.86) * (0.35 + 0.8 * dj) + vec3f(0.8, 0.9, 1.0) * pow(max(dot(nj, H), 0.0), 30.0) * 0.35;
+      jc = mix(jc, vec3f(0.0), smoothstep(-0.028 - px, -0.028 + px, sj));
+      let jA = smoothstep(px, -px, sj);
+
+      // the head: black plates
+      let cover = smoothstep(px, -px, sd);
+      let gh = vec2f(godShape(u + vec2f(e, 0.0)) - sd, godShape(u + vec2f(0.0, e)) - sd) / e;
+      let th = pow(clamp(1.0 + sd / 0.09, 0.0, 1.0), 1.5);
+      let nh = normalize(vec3f(gh * th * 1.6 + (u - dc) * 0.55, 1.0));
+      let dh = max(dot(nh, L), 0.0);
+      var c = vec3f(0.05, 0.055, 0.06) * (0.3 + 1.6 * dh);
+      c += vec3f(0.55, 0.6, 0.65) * pow(max(dot(nh, H), 0.0), 40.0) * 0.3;
+      // a heavy black outline
+      c = mix(c, vec3f(0.0), smoothstep(-0.04 - px, -0.04 + px, sd));
+
+      // the visor, slid toward where it looks
+      // perfectly round: it only slides, never squashes
+      let q = u - look * 0.04;
+      let open = awake * blink;
+      let dq = length(q);
+      let vr = 0.59;
+      let rw = 0.07;
+      // a black outline round the visor, the glass pure black
+      c = mix(c, vec3f(0.0), smoothstep(vr + 0.04 + px, vr + 0.04 - px, dq));
+      let glassM = smoothstep(vr - rw + px, vr - rw - px, dq);
+      // the ring is light: one flat teal, glowing out over the head
+      let ringC = vec3f(0.36, 0.9, 0.86) * (0.4 + 0.6 * awake);
+      c = droneRing(c, dq, vr, rw, px, ringC);
+      // the loading dots, circling just inside the ring
+      c = mix(c, ringC, droneLoader(q, vr - rw - 0.034, 0.018, px, t) * glassM);
+
+      // the gear: off while it blinks or sleeps; asleep, it now and then flickers back on
+      let gs = 0.3;
+      let lp = rot2(t * 0.3 * awake) * ((q - look * 0.1) / gs);
+      let burst = step(0.72, hash1(floor(t * 0.5) + 11.0));
+      let fk = hash1(floor(t * 15.0) + 4.0);
+      let flick = burst * step(0.35, fk) * (0.35 + 0.65 * hash1(floor(t * 15.0) + 9.0)) * smoothstep(0.97, 1.0, idle);
+      let on = max(smoothstep(0.6, 0.95, open), flick * 0.8);
+      if (on > 0.001) {
+         let g = godGear(lp, px / gs);
+         let gearM = g.x * (1.0 - g.y);
+         c = mix(c, vec3f(0.36, 0.84, 0.79), gearM * on);
+      }
+      c = c * mix(1.0, 0.75, 1.0 - open);
+      c += vec3f(0.25, 0.75, 0.7) * exp(-length(q) / 0.2) * flick * 0.5 * glassM;
+      let outA = cover + jA * (1.0 - cover);
+      return vec4f(mix(jc, c, cover / max(outA, 1e-4)), outA);
+   }
+//@body
+         let R = size * 0.95 * (1.0 + 0.012 * idle * breath) * spread;
+         let v = p - body;
+         var look = (ec - body) / (size * 0.75);
+         let ll = length(look);
+         if (ll > 1.0) { look = look / ll; }
+         lit = 0.0;   // he draws his own outline
+         let gw = godWarp(v / R, look);
+         let gsd = min(godShape(gw), godJaw(gw + look * 0.06)) * R;   // the glow follows his shape
+         d = max(gsd, 0.0) + select(0.0, 1e4, gsd < -3.0 * s);
+         let h = godotrixHead(v, R, look, idle, blink, aa, sunbird.time);
+         uniCol = h.rgb;
+         uniA = h.a;
+//@icon
+      // a gear
+      let ga = atan2(ip.y, ip.x);
+      let tf = abs(fract(ga * 6.0 / 6.28318 + 0.5) - 0.5);
+      let gr = select(6.0, 8.5, tf < 0.17);
+      return max(length(ip) - gr, 2.5 - length(ip));
+//@end

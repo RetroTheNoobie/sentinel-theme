@@ -1,0 +1,138 @@
+// sentinel-drone 1
+// name: Midusara
+// order: 4
+// palette: #fbc478 #ddac69 #bd935a #97754a #755b3a
+//@funcs
+   // ---------- Midusara's head ----------
+   // Traced and colour-measured from her title card. A five-petal flower behind a dark ball: gold
+   // petals with a rust heart, inked in black. The gold visor lights them, so everything warms and
+   // brightens toward it. Units: head radii, y down; a petal's own frame has y out along it.
+   const IS_DOOM = false;
+   // The light on a petal at p: x = signed distance to its outline, y = to its rust heart.
+   fn midPetal(p: vec2f) -> vec2f {
+      let a = vec2f(abs(p.x), p.y);
+      let outer = max(length(a - vec2f(-4.5817, -0.8652)) - 5.8362, dot(a - vec2f(0.78, 1.44), vec2f(0.9274, -0.3742)));
+      // the rust runs to the edge on one flank; a sliver of gold follows the other to the ball
+      let flank = select(dot(a - vec2f(0.68, 1.36), vec2f(0.9506, -0.3104)), outer + 0.02, p.x > 0.0);
+      let heart = max(length(a - vec2f(-1.0884, 0.6849)) - 1.8818, flank);
+      return vec2f(outer, heart);
+   }
+   // The true distance outside a petal, round its points too, so the glow has no rays.
+   fn midFar(p: vec2f, inner: f32) -> f32 {
+      let a = vec2f(abs(p.x), p.y);
+      let tip = a - vec2f(0.0, 2.75);
+      let cor = a - vec2f(0.78, 1.44);
+      if (dot(tip, vec2f(0.619, -0.785)) < 0.0) { return length(tip); }
+      if (dot(cor, vec2f(0.395, -0.919)) > 0.0 && dot(cor, vec2f(-0.374, -0.927)) < 0.0) { return length(cor); }
+      return inner;
+   }
+   // A crease: a line from a (half as wide as w) to b (a point).
+   fn midCrease(p: vec2f, a: vec2f, b: vec2f, w: f32) -> f32 {
+      let h = clamp(dot(p - a, b - a) / dot(b - a, b - a), 0.0, 1.0);
+      return length(p - mix(a, b, h)) - w * (1.0 - h);
+   }
+   // Returns colour and coverage; sdO gets the distance to her whole silhouette, for the glow.
+   fn midusaraHead(v: vec2f, R: f32, look: vec2f, idle: f32, blink: f32, aa: f32, t: f32, sdO: ptr<function, f32>) -> vec4f {
+      let u = v / R;
+      let px = aa / R;
+      let r = length(u);
+      *sdO = r - 1.0;
+      let awake = 1.0 - idle;
+      let ol = length(look);
+      let dir = look / max(ol, 1e-4);
+      let ink3 = vec3f(0.035, 0.035, 0.03);
+      let q0 = u - look * 0.2;                     // from the visor, which is the light
+      let far = length(q0);
+      let warm = 0.35 + 0.65 * awake;
+
+      // the petals, behind the ball: turning the head slides them back and foreshortens them
+      var o = vec4f(0.0);
+      var f = u + look * 0.06;
+      let al = dot(f, dir);
+      f += dir * al * (1.0 / (1.0 - 0.04 * min(ol * ol, 1.0)) - 1.0);
+      let gold = mix(vec3f(0.600, 0.518, 0.330), vec3f(0.765, 0.590, 0.367), clamp((2.45 - far) / 1.0, 0.0, 1.0) * warm);
+      let rust = mix(vec3f(0.232, 0.143, 0.064), vec3f(0.494, 0.231, 0.165), clamp((2.3 - far) / 1.3, 0.0, 1.0) * warm);
+      for (var k = 0; k < 5; k++) {
+         let i = f32(k) - 2.0;                     // -2..2, round from the top one
+         let ang = i * 1.117 + 0.018 * sin(t * 1.1 + i * 1.7) + 0.05 * i * idle;
+         let sc = select(1.0, 0.91, abs(i) > 1.5);   // the two bottom ones are smaller
+         let ca = cos(ang); let sa = sin(ang);
+         var p = vec2f(f.x * ca + f.y * sa, f.x * sa - f.y * ca) / sc;
+         p.y = 0.8 + (p.y - 0.8) / (1.0 - 0.22 * idle);   // they draw in as she sleeps
+         let s = midPetal(p);
+         *sdO = min(*sdO, (midFar(p, s.x) - 0.045) * sc);
+         if (s.x > 0.045 + px || p.y < 0.5) { continue; }
+         var c = mix(gold, rust, smoothstep(px, -px, s.y));
+         var line = abs(s.y) - 0.02;               // between gold and rust
+         line = min(line, -s.x);                   // the outline
+         line = min(line, midCrease(p, vec2f(0.0, 2.2), vec2f(0.0, 2.72), 0.016));
+         line = min(line, midCrease(p, vec2f(0.0, 2.2), vec2f(0.06, 1.46), 0.022));
+         c = mix(c, ink3, smoothstep(px, -px, line));
+         let cov = smoothstep(0.045 + px, 0.045 - px, s.x);
+         o = vec4f(mix(o.rgb, c, cov), max(o.a, cov));
+      }
+      if (r > 1.0 + 2.0 * px) { return vec4f(o.rgb * mix(1.0, 0.6, idle), o.a); }
+      let cover = smoothstep(1.0 + px, 1.0 - px, r);
+
+      // the ball: dark, warmed round the visor
+      var c = mix(vec3f(0.212, 0.216, 0.190), vec3f(0.335, 0.255, 0.238), clamp((1.15 - far) / 0.28, 0.0, 1.0) * warm);
+      // a faint gray maze etched over it, squeezed toward the rim so it reads as round
+      let wrp = 1.0 / sqrt(max(1.0 - 0.62 * r * r, 0.12));
+      let g = (u * wrp + look * 0.12) * 12.0;
+      let cell = floor(g);
+      let e = fract(g);
+      var dw = select(e.y, e.x, hash2(cell) < 0.5);
+      if (hash2(cell + vec2f(1.0, 0.0)) < 0.5) { dw = min(dw, 1.0 - e.x); }
+      if (hash2(cell + vec2f(0.0, 1.0)) >= 0.5) { dw = min(dw, 1.0 - e.y); }
+      let bx = abs(e - 0.5);
+      if (hash2(cell + vec2f(21.0, 5.0)) < 0.12) { dw = min(dw, abs(max(bx.x, bx.y) - 0.2)); }
+      let pg = px * wrp * 12.0;
+      let mz = (1.0 - smoothstep(0.06 - pg, 0.06 + pg, dw)) * smoothstep(0.45, 0.2, pg) * smoothstep(1.0, 0.88, r);
+      c = mix(c, vec3f(0.42), mz * 0.45);
+      c = mix(c, ink3 * 2.0, smoothstep(0.955 - px, 0.965 + px, r));
+
+      // the visor: as on the other drones, but in her golds
+      var q = q0;
+      q += dir * dot(q0, dir) * (1.0 / (1.0 - 0.16 * min(ol * ol, 1.0)) - 1.0);
+      let open = awake * blink;
+      let dq = length(q);
+      let vr = 0.77;
+      let rw = 0.06;
+      c = mix(c, vec3f(0.0), smoothstep(vr + 0.035 + px, vr + 0.035 - px, dq));
+      let glassM = smoothstep(vr - rw + px, vr - rw - px, dq);
+      let ringC = mix(vec3f(0.988, 0.871, 0.514), vec3f(0.980, 0.733, 0.463), clamp(0.4 + q.y * 0.9, 0.0, 1.0)) * (0.4 + 0.6 * awake);
+      c = droneRing(c, dq, vr, rw, px, ringC);
+      c = mix(c, vec3f(0.984, 0.796, 0.318) * (0.4 + 0.6 * awake), droneLoader(q, vr - rw - 0.038, 0.021, px, t) * glassM);
+      // the star: off while she blinks or sleeps; asleep, it now and then flickers back on
+      let burst = step(0.72, hash1(floor(t * 0.5) + 23.0));
+      let fk = hash1(floor(t * 15.0) + 2.0);
+      let flick = burst * step(0.35, fk) * (0.35 + 0.65 * hash1(floor(t * 15.0) + 5.0)) * smoothstep(0.97, 1.0, idle);
+      let on = max(smoothstep(0.6, 0.95, open), flick * 0.8);
+      if (on > 0.001) {
+         let lp = q - look * 0.03;
+         let sdS = midStar(vec2f(lp.x, -lp.y), 0.44, 0.48);
+         let out = max(sdS, 0.0);
+         // a tight gold bloom hugging it; the glass itself stays pure black
+         c += vec3f(0.60, 0.42, 0.12) * exp(-out / 0.025) * step(out, 0.12) * on * glassM;
+         let starC = mix(vec3f(1.0, 1.0, 0.545), vec3f(0.992, 0.957, 0.450), smoothstep(0.1, 0.42, length(lp)));
+         c = mix(c, starC, smoothstep(px, -px, sdS) * on);
+      }
+      c *= mix(1.0, 0.72, 1.0 - open);
+      let outA = cover + o.a * (1.0 - cover);
+      return vec4f(mix(o.rgb * mix(1.0, 0.6, idle), c, cover / max(outA, 1e-4)), outA);
+   }
+//@body
+         let R = size * 0.95 * (1.0 + 0.012 * idle * breath) * spread;
+         let v = p - body;
+         var look = (ec - body) / (size * 0.75);
+         let ll = length(look);
+         if (ll > 1.0) { look = look / ll; }
+         lit = 0.0;   // she draws her own outline
+         var sd = 0.0;
+         let h = midusaraHead(v, R, look, idle, blink, aa, sunbird.time, &sd);
+         d = max(sd * R, 0.0) + select(0.0, 1e4, sd * R < -3.0 * s);   // the glow follows the petals
+         uniCol = h.rgb;
+         uniA = h.a;
+//@icon
+      return midStar(vec2f(ip.x, -ip.y), 9.0, 0.45);
+//@end

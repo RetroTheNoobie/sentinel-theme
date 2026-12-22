@@ -1,0 +1,72 @@
+// sentinel-drone 1
+// name: DOOMED
+// order: 1
+// palette: #ff0000 #df0000 #bf0000 #9f0000 #80000a
+//@funcs
+   const IS_DOOM = true;
+
+//@body
+         d = 1e9;
+         lit = 0.0;
+         let breathe = 1.0 + 0.012 * idle * breath;
+         let H = size * 1.25 * breathe * spread;
+         let dq = rot2(tilt * 0.6) * (p - body);
+         let aq = abs(dq);
+         // outer frame: sides bow inward, the corners flare out to points
+         let bow = H * 0.16;
+         // the bow only exists along the sides; past the corners it flattens out
+         let ny = min(abs(aq.y) / H, 1.0);
+         let nx = min(abs(aq.x) / H, 1.0);
+         let fx = aq.x - (H - bow * (1.0 - ny * ny));
+         let fy = aq.y - (H - bow * (1.0 - nx * nx));
+         let frame = max(fx, fy);
+         doomFill = smoothstep(aa, -aa, frame);
+         col *= 1.0 - doomFill;   // black inside
+         var dfr = abs(frame) - 5.0 * s;
+         // horns, traced from the reference (frame half-size = 1, mirrored on x)
+         let hq = vec2f(aq.x, dq.y) / H;
+         var hs = 1e9;
+         // big horns on top, sweeping in to points
+         hs = min(hs, cresc(hq, vec2f(0.78, -0.84), vec2f(0.77, -1.24), vec2f(0.53, -0.84), vec2f(0.57, -1.22), vec2f(0.44, -1.32)));
+         // small horns either side of the top middle
+         hs = min(hs, cresc(hq, vec2f(0.06, -0.8), vec2f(0.2, -0.99), vec2f(0.2, -0.8), vec2f(0.26, -1.0), vec2f(0.26, -1.14)));
+         // curls off the upper and lower corners
+         hs = min(hs, cresc(hq, vec2f(0.82, -0.5), vec2f(1.08, -0.58), vec2f(0.82, -0.7), vec2f(1.17, -0.69), vec2f(1.24, -0.6)));
+         hs = min(hs, cresc(hq, vec2f(0.82, 0.57), vec2f(1.1, 0.64), vec2f(0.82, 0.79), vec2f(1.17, 0.77), vec2f(1.24, 0.67)));
+         // big horns underneath, curving in to points by the middle
+         hs = min(hs, cresc(hq, vec2f(0.37, 0.84), vec2f(0.37, 1.23), vec2f(0.66, 0.84), vec2f(0.5, 1.29), vec2f(0.19, 1.33)));
+         let cres = max(hs * H, -frame);   // only the part outside the frame
+         let hin = smoothstep(aa, -aa, cres);
+         doomFill = max(doomFill, hin);
+         col *= 1.0 - hin;
+         let dh = abs(cres) - 4.0 * s;
+         dfr = min(dfr, dh);
+         // double inner square and the diamond inside it
+         let hi = H * 0.74;
+         // the inner square ring drifts a little toward the cursor, half as far as the eye
+         let mq = rot2(ca * 0.3) * (dq - (ec - body) * 0.22);
+         let amq = abs(mq);
+         let dsq = min(sq(mq, vec2f(hi), 4.0 * s), sq(mq, vec2f(hi * 0.9), 2.5 * s));
+         // the diamond drifts on its own, a bit further than the square ring
+         let dmq = abs(rot2(ca * 0.5) * (dq - (ec - body) * 0.34));
+         let ddi = abs((dmq.x + dmq.y) - hi * 0.9) * 0.7071 - 2.5 * s;
+         var dd = min(dfr, min(dsq, ddi));
+         // little upside-down question marks drifting up behind it
+         var bgq = 0.0;
+         if (amq.x < hi * 0.9 && amq.y < hi * 0.9) {
+            let cs = size * 0.2;
+            let gp = (p - body) + vec2f(0.0, t * 18.0 * s);   // upright, whatever the frame does
+            let cell = gp - (floor(gp / cs) + 0.5) * cs;
+            let dqs = invq(cell / (cs * 0.55), 0.05) * cs * 0.55;
+            bgq = ink(dqs, aa) * 0.45;
+         }
+         // the big one in the middle is the eye: it leans toward the cursor
+         let eo = (ec - body) * 0.6;   // leads past the diamond toward the cursor
+         let es = size * 0.62 * mix(1.0, open, 0.5) * mix(1.0, 0.85, idle);
+         let dbig = invq(rot2(ca) * (dq - eo) / es, 0.06) * es;
+         let eyeLit = mix(1.0, 0.35, idle);
+         d = min(dd, dbig);
+         lit = max(max(ink(dd, aa), bgq), ink(dbig, aa) * eyeLit);
+//@icon
+      return invq(ip / 18.0, 0.07) * 18.0;
+//@end

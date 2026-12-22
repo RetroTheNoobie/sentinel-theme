@@ -1,0 +1,14 @@
+// sentinel-drone 1
+// name: Sentinel
+// order: 0
+// palette: #ff0000 #df0000 #bf0000 #9f0000 #800000
+//@funcs
+   const IS_DOOM = false;
+
+//@body
+
+//@icon
+      // a square ring with a dot
+      let a = abs(ip);
+      return min(abs(max(a.x, a.y) - 7.0) - 1.25, length(ip) - 2.5);
+//@end
