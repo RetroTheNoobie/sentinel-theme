@@ -190,6 +190,22 @@
       o = uniOver(o, sb.rgb, sb.a);
       return o;
    }
+   // The two small fangs: dark blades hugging the ball's lower sides, their points just past its
+   // bottom. Each is the sliver between two big circles, rounded off where it lies on the ball.
+   // Signed distance in head radii.
+   fn uniFangs(u: vec2f, look: vec2f) -> f32 {
+      let q = u - look * vec2f(0.05, 0.04);
+      let away = look.x * sign(q.x);               // > 0: on the side the head turns toward
+      let m = vec2f(abs(q.x) * (1.0 + 0.10 * away), q.y);
+      // swung 3.3 degrees out and up round the ball, so they sit wider apart but still hug it
+      let p = vec2f(m.x * 0.9983 - m.y * 0.0576, m.y * 0.9983 + m.x * 0.0576);
+      let outer = length(p - vec2f(-0.167, 0.292)) - 1.06;
+      let inner = 2.78 - length(p - vec2f(-2.10, -0.064));
+      // past the point the nearest spot is the point itself, so the glow has no rays
+      let w = p - vec2f(0.3743, 1.2034);
+      if (dot(w, vec2f(-0.8598, 0.5107)) > 0.0 && dot(w, vec2f(-0.4559, 0.8900)) > 0.0) { return length(w); }
+      return max(max(outer, inner), select(-1.0, length(p - vec2f(0.755, 0.42)) - 0.15, p.y < 0.42));
+   }
    // mid: draw Midusara instead (for now Unithor's head without horns, a light gold ring and a star)
    fn unithorHead(v: vec2f, R: f32, look: vec2f, idle: f32, blink: f32, aa: f32, t: f32, mid: bool) -> vec4f {
       let u = v / R;
@@ -216,6 +232,11 @@
             horns = uniOver(horns, hh.rgb, hh.a);
          }
       }
+      // the fangs: the part past the ball goes over the horns, the rest darkens the ball below
+      let fg = uniFangs(u, look);
+      let fgC = mix(vec3f(0.034, 0.048, 0.059), vec3f(0.006, 0.008, 0.010), smoothstep(-0.035 - px, -0.035 + px, fg));
+      let fgA = smoothstep(px, -px, fg);
+      horns = uniOver(horns, fgC, fgA);
       if (r > 1.0 + 2.0 * px) { return horns; }
       let cover = smoothstep(1.0 + px, 1.0 - px, r);
 
@@ -246,6 +267,8 @@
       c = mix(c, mzC, mz * 0.85);
       // a dark band just inside the edge, so the rim reads as an outline
       c *= mix(1.0, 0.35, smoothstep(0.9, 1.0, r));
+
+      c = mix(c, fgC, fgA);
 
       // the visor, slid toward where it looks and foreshortened a little the further it slides
       let o = look * 0.2;
@@ -305,7 +328,7 @@
          var look = (ec - body) / (size * 0.75);
          let ll = length(look);
          if (ll > 1.0) { look = look / ll; }
-         let edgeD = length(v) - R;
+         let edgeD = min(length(v), R + uniFangs(v / R, look) * R) - R;   // the ball and its fangs
          // the rim and its glow
          d = max(edgeD, 0.0) + select(0.0, 1e4, edgeD < -3.0 * s);
          lit = ink(abs(edgeD) - 1.5 * s, aa) * 0.8;
