@@ -1,0 +1,1449 @@
+/**
+ * @name Tung Tung
+ * @description Buff Tung Tung Tung Sahur dancing with his bat in front of a rune circle, with purple lightning everywhere. He watches your cursor, dances harder in a loud call, flexes while you hold the mouse, and gets struck by lightning when you're pinged. No plugin needed.
+ * @author Claude for Retro (layout: refact0r's system24)
+ * @version 0.1.0
+ * @mode dark
+ * @param accent color #a06bff UI accent (links, mentions, outlines)
+ * @param bolt color #a35cff lightning and rune color
+ * @param deep color #140636 energy color behind him
+ * @param shorts color #2a1458 his shorts
+ * @param border color #6f6f6f borders (drawn at 20%)
+ * @param labels switch on panel labels
+ * @param robot_size number 1 0.4..2 him: size
+ * @param dance number 1 0..2 him: dance speed
+ * @param moves number 1 0..1.5 him: how big the moves are
+ * @param curiosity number 1 0..2 him: how far he turns to your cursor
+ * @param smoothness number 0.5 0..1 him: smoothness (how slowly he follows)
+ * @param lightning number 1 0..2 lightning: amount
+ * @param energy number 1 0..2 background: energy brightness
+ * @param runes switch on background: rune circle
+ * @param bg_opacity number 1 0..1 background: opacity (0 = black)
+ * @param place number 0 0..16777216 saved spot and size: the plugin fills this in, leave it alone
+ */
+
+/* Let the robot through: the base layers go clear, panels stay dark glass. */
+:root {
+   --app-frame-background: rgb(0 0 0 / 0%);
+   --app-frame-border: #00000000;
+   --bg-tertiary: rgb(0 0 0 / 0%);
+   --bg-secondary: rgb(0 0 0 / 0%);
+   --bg-primary: rgb(0 0 0 / 0%);
+   --bg-elevated: rgb(8 8 8 / 96%);
+   --modal-background: rgb(4 4 4 / 97%);
+}
+:root {
+  --activity-timebar-progress-background: var(--param-accent);
+  --app-frame-background: #00000000;
+  --app-frame-border: var(--param-border)33;
+  --app-message-embed-secondary-text: #cecece;
+  --background-accent: #0c0c0c;
+  --background-base-low: transparent;
+  --background-base-lower: transparent;
+  --background-base-lowest: transparent;
+  --background-brand: var(--param-accent);
+  --background-code: #000000;
+  --background-code-addition: #3bb69333;
+  --background-code-deletion: #df7a9b33;
+  --background-feedback-critical: #df7a9b33;
+  --background-feedback-info: #35afc933;
+  --background-feedback-notification: var(--param-accent);
+  --background-feedback-positive: #3bb69333;
+  --background-feedback-warning: #cbaa4b33;
+  --background-mod-muted: var(--param-border)1a;
+  --background-mod-normal: #0c0c0c;
+  --background-mod-strong: #181818;
+  --background-mod-subtle: var(--param-border)1a;
+  --background-scrim: #000000b2;
+  --background-scrim-lightbox: #000000e6;
+  --background-secondary-alt: #000000;
+  --background-surface-high: #000000;
+  --background-surface-higher: #000000;
+  --background-surface-highest: #000000;
+  --badge-notification-background: var(--param-accent);
+  --badge-primary-background: var(--param-accent);
+  --badge-primary-border: var(--param-accent);
+  --badge-primary-text: #000000;
+  --badge-rare-background: var(--param-accent)3d;
+  --badge-rare-border-gradient-start: var(--param-accent);
+  --bg-surface-raised: #000000;
+  --border-feedback-critical: var(--param-border)33;
+  --border-focus: var(--param-border)33;
+  --border-muted: var(--param-border)1a;
+  --border-normal: var(--param-border)33;
+  --border-strong: var(--param-border)33;
+  --border-subtle: var(--param-border)33;
+  --button-outline-brand-background-hover: var(--param-accent);
+  --button-outline-brand-border-active: #6a2ee0;
+  --button-outline-primary-text: #eeeeee;
+  --card-background-default: #000000;
+  --card-secondary-bg: #0c0c0c;
+  --channel-icon: #808080;
+  --channel-text-area-placeholder: #484848;
+  --channels-default: #808080;
+  --channeltextarea-background: var(--param-border)33;
+  --chart-mono-3: var(--param-accent);
+  --chat-background-default: #00000000;
+  --chat-input-send-button-active-background: var(--param-accent);
+  --chat-text-muted: #484848;
+  --checkbox-background-default: #0c0c0c;
+  --checkbox-background-hover: #181818;
+  --checkbox-background-selected-default: var(--param-accent);
+  --checkbox-background-selected-hover: #6a2ee0;
+  --checkbox-border-active: var(--param-border)33;
+  --checkbox-border-default: var(--param-border)33;
+  --checkbox-border-hover: var(--param-border)33;
+  --checkbox-border-selected-default: #ffffff1a;
+  --checkbox-border-selected-hover: #ffffff1a;
+  --checkbox-icon-active: #000000;
+  --content-inventory-media-seekbar-container: #181818;
+  --content-inventory-overlay-text-primary: #cecece;
+  --content-inventory-overlay-text-secondary: #aeaeae;
+  --control-brand-foreground: var(--param-accent);
+  --control-critical-primary-background-active: #ac4c6e;
+  --control-critical-primary-background-default: #ce6a8c;
+  --control-critical-primary-background-hover: #bd5b7d;
+  --control-critical-primary-border-active: #ffffff1a;
+  --control-critical-primary-border-default: #ffffff1a;
+  --control-critical-primary-border-hover: #ffffff1a;
+  --control-critical-primary-icon-active: #000000;
+  --control-critical-primary-icon-default: #000000;
+  --control-critical-primary-icon-hover: #000000;
+  --control-critical-primary-text-active: #000000;
+  --control-critical-primary-text-default: #000000;
+  --control-critical-primary-text-hover: #000000;
+  --control-critical-secondary-background-active: #484848;
+  --control-critical-secondary-background-default: #0c0c0c;
+  --control-critical-secondary-background-hover: #181818;
+  --control-critical-secondary-border-active: var(--param-border)1a;
+  --control-critical-secondary-border-default: var(--param-border)1a;
+  --control-critical-secondary-border-hover: var(--param-border)1a;
+  --control-critical-secondary-icon-active: var(--param-accent);
+  --control-critical-secondary-icon-default: var(--param-accent);
+  --control-critical-secondary-icon-hover: var(--param-accent);
+  --control-critical-secondary-text-active: var(--param-accent);
+  --control-critical-secondary-text-default: var(--param-accent);
+  --control-critical-secondary-text-hover: var(--param-accent);
+  --control-expressive-background-active: #aeaeae;
+  --control-expressive-background-default: #eeeeee;
+  --control-expressive-background-hover: #cecece;
+  --control-expressive-border-active: #ffffff1a;
+  --control-expressive-border-default: #ffffff1a;
+  --control-expressive-border-hover: #ffffff1a;
+  --control-expressive-icon-active: #000000;
+  --control-expressive-icon-default: #000000;
+  --control-expressive-icon-hover: #000000;
+  --control-expressive-text-active: #000000;
+  --control-expressive-text-default: #000000;
+  --control-expressive-text-hover: #000000;
+  --control-icon-only-background-active: var(--param-border)33;
+  --control-icon-only-background-hover: var(--param-border)1a;
+  --control-icon-only-border-active: var(--param-border)1a;
+  --control-icon-only-border-hover: var(--param-border)1a;
+  --control-icon-only-icon-active: #aeaeae;
+  --control-icon-only-icon-default: #808080;
+  --control-icon-only-icon-hover: #aeaeae;
+  --control-overlay-primary-background-active: #aeaeae;
+  --control-overlay-primary-background-default: #eeeeee;
+  --control-overlay-primary-background-hover: #cecece;
+  --control-overlay-primary-border-active: #ffffff1a;
+  --control-overlay-primary-border-default: #ffffff1a;
+  --control-overlay-primary-border-hover: #ffffff1a;
+  --control-overlay-primary-icon-active: #000000;
+  --control-overlay-primary-icon-default: #000000;
+  --control-overlay-primary-icon-hover: #000000;
+  --control-overlay-primary-text-active: #000000;
+  --control-overlay-primary-text-default: #000000;
+  --control-overlay-primary-text-hover: #000000;
+  --control-overlay-secondary-background-active: #00000066;
+  --control-overlay-secondary-background-default: #00000080;
+  --control-overlay-secondary-background-hover: #00000099;
+  --control-overlay-secondary-border-active: var(--param-border)1a;
+  --control-overlay-secondary-border-default: var(--param-border)1a;
+  --control-overlay-secondary-border-hover: var(--param-border)1a;
+  --control-overlay-secondary-icon-active: #aeaeae;
+  --control-overlay-secondary-icon-default: #aeaeae;
+  --control-overlay-secondary-icon-hover: #aeaeae;
+  --control-overlay-secondary-text-active: #aeaeae;
+  --control-overlay-secondary-text-default: #aeaeae;
+  --control-overlay-secondary-text-hover: #aeaeae;
+  --control-primary-background-active: #441b96;
+  --control-primary-background-default: #6a2ee0;
+  --control-primary-background-hover: #5724bd;
+  --control-primary-border-active: #ffffff1a;
+  --control-primary-border-default: #ffffff1a;
+  --control-primary-border-hover: #ffffff1a;
+  --control-primary-icon-active: #000000;
+  --control-primary-icon-default: #000000;
+  --control-primary-icon-hover: #000000;
+  --control-primary-text-active: #000000;
+  --control-primary-text-default: #000000;
+  --control-primary-text-hover: #000000;
+  --control-secondary-background-active: #484848;
+  --control-secondary-background-default: #0c0c0c;
+  --control-secondary-background-hover: #181818;
+  --control-secondary-border-active: var(--param-border)1a;
+  --control-secondary-border-default: var(--param-border)1a;
+  --control-secondary-border-hover: var(--param-border)1a;
+  --control-secondary-icon-active: #aeaeae;
+  --control-secondary-icon-default: #aeaeae;
+  --control-secondary-icon-hover: #aeaeae;
+  --control-secondary-text-active: #aeaeae;
+  --control-secondary-text-default: #aeaeae;
+  --control-secondary-text-hover: #aeaeae;
+  --datepicker-range-background-default: var(--param-accent)66;
+  --datepicker-range-background-hover: var(--param-accent)99;
+  --expressive-gradient-blue-start: var(--param-accent)73;
+  --gradient-progress-pill-background: #484848;
+  --home-background: transparent;
+  --icon-default: #808080;
+  --icon-feedback-critical: #f089aa;
+  --icon-feedback-info: #49bfd9;
+  --icon-feedback-positive: #4fc6a2;
+  --icon-feedback-warning: var(--param-accent);
+  --icon-link: #808080;
+  --icon-muted: #808080;
+  --icon-status-dnd: var(--param-accent);
+  --icon-status-idle: #cbaa4b;
+  --icon-status-offline: #808080;
+  --icon-status-online: #3bb693;
+  --icon-strong: #aeaeae;
+  --icon-subtle: #808080;
+  --icon-voice-muted: var(--param-accent);
+  --input-background-default: #000000;
+  --input-background-error-default: #df7a9b19;
+  --input-border-active: var(--param-accent);
+  --input-border-default: var(--param-border)1a;
+  --input-border-error-default: var(--param-accent);
+  --input-border-hover: var(--param-border)33;
+  --input-placeholder-text-default: #484848;
+  --input-text-default: #aeaeae;
+  --input-text-error-default: #aeaeae;
+  --interactive-accent-background-hover: var(--param-accent);
+  --interactive-accent-background-selected: var(--param-accent);
+  --interactive-background-active: var(--param-border)33;
+  --interactive-background-hover: var(--param-border)1a;
+  --interactive-background-selected: var(--param-border)33;
+  --interactive-icon-active: #aeaeae;
+  --interactive-icon-default: #808080;
+  --interactive-icon-hover: #aeaeae;
+  --interactive-muted: #484848;
+  --interactive-text-active: #aeaeae;
+  --interactive-text-default: #808080;
+  --interactive-text-hover: #aeaeae;
+  --mention-background: var(--param-accent)19;
+  --mention-foreground: var(--param-accent);
+  --message-background-hover: var(--param-border)1a;
+  --message-highlight-background-default: var(--param-accent)29;
+  --message-highlight-background-hover: var(--param-accent)1f;
+  --message-mentioned-background-default: var(--param-accent)19;
+  --message-mentioned-background-hover: var(--param-accent)0d;
+  --mobile-legacy-button-secondary-border-default: var(--param-accent);
+  --mobile-voice-message-recording-lock-background-active: var(--param-accent);
+  --modal-background: #000000;
+  --modal-footer-background: #000000;
+  --nitro-tab-gradient-inner-ring: var(--param-accent)80;
+  --nitro-tab-gradient-outer-ring: var(--param-accent)00;
+  --notice-background-critical: #000000;
+  --notice-background-info: #1aa0b9;
+  --notice-background-positive: #24a684;
+  --notice-background-warning: #bb9b39;
+  --notice-text-critical: #000000;
+  --notice-text-info: #000000;
+  --notice-text-positive: #000000;
+  --notice-text-warning: #000000;
+  --polls-victor-fill: #3bb69319;
+  --polls-voted-fill: var(--param-accent)19;
+  --progressbar-indicator-background: var(--param-accent);
+  --progressbar-track-background: #0c0c0c;
+  --quest-home-tab-gradient-blurple-center: var(--param-accent);
+  --quest-home-tab-gradient-blurple-inner: var(--param-accent)80;
+  --quest-home-tab-gradient-blurple-outer: var(--param-accent)00;
+  --quest-home-tab-gradient-indigo-center: var(--param-accent);
+  --radio-background-active: #181818;
+  --radio-background-default: #0c0c0c;
+  --radio-background-hover: #181818;
+  --radio-background-selected-default: var(--param-accent);
+  --radio-background-selected-hover: #6a2ee0;
+  --radio-border-active: var(--param-border)33;
+  --radio-border-default: var(--param-border)33;
+  --radio-border-hover: var(--param-border)33;
+  --radio-border-selected-default: #ffffff1a;
+  --radio-border-selected-hover: #ffffff1a;
+  --radio-foreground-active: var(--param-accent);
+  --radio-thumb-background-active: #000000;
+  --reaction-background-active: var(--param-border)33;
+  --reaction-background-default: var(--param-border)1a;
+  --reaction-background-hover: var(--param-border)33;
+  --reaction-background-reacted-default: var(--param-accent)33;
+  --reaction-background-reacted-hover: var(--param-accent)4d;
+  --reaction-border-active: var(--param-border)33;
+  --reaction-border-default: var(--param-border)1a;
+  --reaction-border-hover: var(--param-border)1a;
+  --reaction-border-reacted-default: var(--param-accent);
+  --reaction-text-active: #cecece;
+  --reaction-text-default: #aeaeae;
+  --reaction-text-hover: #cecece;
+  --reaction-text-reacted-default: #eeeeee;
+  --redesign-input-control-selected: var(--param-accent);
+  --scrollbar-auto-thumb: #181818;
+  --scrollbar-auto-track: #00000000;
+  --scrollbar-thin-thumb: #181818;
+  --scrollbar-thin-track: #00000000;
+  --slider-indicator-background: var(--param-accent);
+  --slider-track-background: #0c0c0c;
+  --spine-default: #484848;
+  --standard-tab-gradient-center: var(--param-accent);
+  --standard-tab-gradient-inner-ring: var(--param-accent)80;
+  --standard-tab-gradient-outer-ring: var(--param-accent)00;
+  --status-danger: var(--param-accent);
+  --status-online: #3bb693;
+  --status-positive: #3bb693;
+  --status-positive-background: #3bb693;
+  --status-speaking: #3bb693;
+  --status-warning: #cbaa4b;
+  --switch-background-default: #0c0c0c;
+  --switch-background-hover: #0c0c0c;
+  --switch-background-selected-default: var(--param-accent);
+  --switch-background-selected-hover: var(--param-accent);
+  --switch-border-default: var(--param-border)33;
+  --switch-border-hover: var(--param-accent);
+  --switch-border-selected-default: var(--param-border)1a;
+  --switch-border-selected-hover: var(--param-accent);
+  --switch-thumb-background-default: #ffffff;
+  --switch-thumb-background-selected-default: #ffffff;
+  --switch-thumb-icon-active: var(--param-accent);
+  --text-brand: var(--param-accent);
+  --text-default: #e6e6e6;
+  --text-feedback-critical: #f089aa;
+  --text-feedback-info: var(--param-accent);
+  --text-feedback-positive: #4fc6a2;
+  --text-feedback-warning: #dcba5c;
+  --text-link: var(--param-accent);
+  --text-muted: #9a9a9a;
+  --text-overlay-light: #000000;
+  --text-status-dnd: var(--param-accent);
+  --text-status-idle: #cbaa4b;
+  --text-status-offline: #808080;
+  --text-status-online: #3bb693;
+  --text-strong: #f2f2f2;
+  --text-subtle: #9a9a9a;
+  --textbox-markdown-syntax: #808080;
+  --togglebutton-background-selected: var(--param-accent)29;
+  --togglebutton-background-selected-hover: var(--param-accent)3d;
+  --togglebutton-border-active: var(--param-accent)d6;
+  --togglebutton-border-selected: var(--param-accent);
+  --user-profile-background-hover: var(--param-border)1a;
+  --user-profile-border: var(--param-border)33;
+  --user-profile-note-background-focus: #000000;
+  --user-profile-overlay-background: #000000;
+  --user-profile-overlay-background-hover: var(--param-border)1a;
+  --user-profile-toolbar-background: #000000;
+  --user-profile-toolbar-border: var(--param-border)33;
+  --white: #000000;
+}
+
+/* The palette the element rules use, under names no token has. */
+:root {
+  --system24-text-0: #000000;
+  --system24-text-1: #eeeeee;
+  --system24-text-3: #aeaeae;
+  --system24-text-5: #484848;
+  --system24-bg-3: #000000;
+  --system24-bg-4: transparent;
+  --system24-border: var(--param-border)33;
+  --system24-accent-2: var(--param-accent);
+  --system24-accent-3: #6a2ee0;
+  --system24-accent-4: #5724bd;
+}
+
+/* The element rules. */
+@font-face { font-family: "DM Mono"; src: url("fonts/DMMono-Regular.ttf"); }
+@font-face { font-family: "DM Mono"; src: url("fonts/DMMono-Medium.ttf"); }
+@font-face { font-family: "gg sans"; src: local("DM Mono"); }
+@font-face { font-family: "gg sans mono"; src: local("DM Mono"); }
+
+/* Window backdrop: in system24 the gaps are the panels' own color, so only the borders separate them. */
+#workspace { background: transparent; }
+
+/* The panel look: every region is its own square panel with a 2px outline that turns accent under the pointer. */
+#rail-nav > #rail,
+#member-list-aside,
+#forum-page,
+#thread-header,
+#friends-tab-panel,
+#friends-active-now,
+#dm-profile-aside,
+#channel-header,
+#friends-header {
+  background: var(--system24-bg-4);
+  border: 2px solid var(--system24-border);
+  border-radius: 0;
+}
+#rail-nav > #rail:hover,
+#dm-profile-aside:hover {
+  border-color: var(--param-accent);
+}
+
+/* The outline of a panel with a label (the channel list is drawn on its own, below). GPUI paints a border over its element's children, and a label is one of them, so a real top border would run through the text. Here the outline is the panel's own background in the border color, showing under a clear border and above a first child that fills the rest, and the label cuts it. */
+#friends-header,
+#friends-tab-panel,
+#friends-active-now,
+#channel-header,
+#member-list-aside,
+#forum-page,
+#thread-header {
+  background: var(--system24-border);
+  border-color: transparent;
+  border-top-width: 0;
+  padding-top: 2px;
+}
+#friends-header::before,
+#friends-tab-panel::before,
+#friends-active-now::before,
+#channel-header::before,
+#member-list-aside::before,
+#forum-page::before,
+#thread-header::before {
+  content: "";
+  position: absolute;
+  inset: 2px 0 0 0;
+  background: var(--system24-bg-4);
+}
+#friends-header:hover,
+#friends-tab-panel:hover,
+#friends-active-now:hover,
+#channel-header:hover,
+#member-list-aside:hover,
+#forum-page:hover,
+#thread-header:hover { background: var(--param-accent); }
+
+/* Square corners on everything else that is painted as a box (buttons, inputs, rows, badges, status dots): system24's "unrounding". */
+#root::box { border-radius: 0; }
+
+/* Discord's top bar stays (Windows puts its window buttons in it), on the backdrop. */
+#title-bar { background: transparent; border-width: 0 0 1px 0; border-color: var(--system24-border); }
+
+/* 12px around everything and between the rail, the channel list and the content, which are one row. Below the top bar the panels start 7px down, leaving room for their labels: Discord clips the channel list to its slot, which begins 1px below the row, so its panel starts 6px into it, and the rail and the content come down 7px; the channels label then just clears the clip. */
+#app-body { padding-left: 12px; padding-right: 12px; padding-bottom: 12px; }
+
+/* Server rail. Discord sizes its slot from the window's height, not the body's, so it runs on behind the user panel and cannot be resized; the panel is drawn on the inner element and its padding ends it level with the channel list, 12px above the user panel. Its first icon stands 12px off the top, as off the sides. */
+#rail-nav { padding-top: 7px; padding-bottom: 34.25px; }
+#rail-nav > #rail { padding-top: 12px; }
+
+/* Its icons stand 12px off the panel's sides, as on the web. Discord lays every row out 72px wide from the inside of the panel's left border, so the rows are 64px (the icon's 40 and 12 twice) and the panel is those and its borders. `max-width` leaves the short divider alone. Discord starts an open folder's servers 12px left of its 48px box; here they start 8px left of it. */
+#rail-nav { width: 68px; }
+#rail-list > div, #rail-list > div > div:not([id]) { max-width: 64px; }
+#home, #guild, #folder, #rail-add, #rail-discover { width: 64px; }
+#folder-items { left: 4px; }
+
+/* The fade Discord draws at the bottom of the rail. */
+#rail-nav > div:nth-child(4) { display: none; }
+/* The layer the rail's scrollbar is drawn on covers all of #rail-nav, past the panel drawn on #rail; this keeps it inside the panel and clear of its corners. */
+#rail-nav > div:nth-child(3) { top: 11px; bottom: 40px; right: 4px; }
+
+/* Channel sidebar. Discord runs its slot to the bottom under its floating user panel, and pads the list (#channels) by the panel's height, so the list ends above the panel in every state: idle, in a call, with a quest card. As an absolute box near the slot's bottom, the list ends 12px above the panel, level with the rail. Its slot starts 73px in whatever the rail's width, so 7px more leaves the 12px gap; the 12px to the chat comes off its right (a margin on the content area is laid out twice for two frames after a channel switch). Its width is whatever the user dragged it to; `width: auto` lets `right` apply. */
+#sidebar-nav { position: absolute; top: -4px; bottom: 16.25px; left: 7px; right: 12px; width: auto; height: auto; padding-top: 12px; }
+
+/* Discord's own frame around the channel list's slot: a border on its left and top, painted by #app-body itself, which would show in the gap. */
+#app-body > ::box { border-width: 0; }
+
+/* The panel is drawn in two halves, since the sidebar runs on below the list. The top half is an added box over the sidebar's upper half, behind the header, the banner and the top of the list; the bottom half is the list's own box, which covers the top half's open end and ends with the list. The sidebar keeps a transparent border, so the halves line up with its edges. The label sits on the top half's line, since that is a sibling painted before it; both start 10px into the sidebar (see the banner below). There is no hover outline: a rule cannot reach both halves. */
+#sidebar-nav { background: transparent; border: 2px solid transparent; border-top-width: 0; border-radius: 0; }
+/* animosity: the list's own box lights its sides and bottom (the sidebar itself runs on to the window's bottom). The top half's line stays as it is. */
+#sidebar-nav::before { content: ""; position: absolute; top: 10px; left: -2px; right: -2px; height: 50%; background: var(--system24-bg-4); border: 2px solid var(--system24-border); border-bottom-width: 0; }
+#sidebar-nav > #channels { margin-left: -2px; margin-right: -2px; }
+#sidebar-nav > #channels > div { background: var(--system24-bg-4); border: 2px solid var(--system24-border); border-top-width: 0; }
+/* Discord pads the DM list 4px less than a server's, so it moves up by that; its top border takes the place of the line under the search bar it now covers. */
+#sidebar-nav > #channels > #dm-list-box { position: relative; top: -4px; border-top-width: 2px; }
+
+/* Server banner. Discord sizes the header strip's pictures (the blurred copy and the shade) from the width the list was dragged to, not from the panel, so they run 12px past it into the gap; the sidebar clips them at its sides. The clip also cuts at its top, so the sidebar starts 10px higher, with that much padding, to keep the label inside it (the panel's halves and the list are placed absolutely and don't move). The strip covers the panel's right border, which is drawn again over it, on the panel's color since the border's is translucent. */
+#sidebar-nav { overflow-x: hidden; }
+#guild-header-row::after { content: ""; position: absolute; top: 0; bottom: 0; right: -2px; width: 2px; background: var(--system24-bg-4); border-width: 0 2px 0 0; border-color: var(--system24-border); }
+/* The full banner sits under the list, whose box hid it. The list's box is now drawn only from its middle down, where the top half's box ends further down, so the halves still meet. */
+#channel-list-drop { background: transparent; border-color: transparent; }
+#channel-list-drop::before { content: ""; position: absolute; top: 50%; bottom: -2px; left: -2px; right: -2px; background: var(--system24-bg-4); border: 2px solid var(--system24-border); border-top-width: 0; }
+
+/* At the top of the list the header row is the fourth layer; this removes Discord's own light line along its top. */
+#sidebar-nav > div > div:nth-child(4) { border-top-width: 0; }
+
+/* User panel: under the rail and the channel list, placed by Discord 8px inside the body's padding, which `left` and `bottom` take back. Discord sizes it from the channel list too, but ends it 16px short of the list's slot, which is 12px wider than the list. So the panel is drawn by an added first child, which reaches 4px further and follows the list when it is resized, in place of the frame Discord outlines it with (the quest banner's wrapper, or on older builds an unnamed child); what it holds widens the same 4px, the quest banner's card too. The panel keeps a border of its own, unseen: Discord sizes the rail's slot from it. `:hover` goes on a container with an ID, so this frame has no hover border. */
+#user-panels { left: -8px; bottom: -8px; background: var(--system24-border); border: 2px solid transparent; }
+/* animosity: the outline is #user-panels' background through its clear border, so it lights up; it now ends 4px short of the channel list. */
+#user-panels:hover { background: var(--param-accent); }
+#user-panels::before { content: ""; position: absolute; inset: 0; background: var(--system24-bg-4); border-width: 0; border-radius: 0; }
+#user-panels > div:not(#account-row) { border-width: 0; }
+#user-panels > div, #user-panels > div[id]:not(#account-row) > div { margin-right: 0; }
+
+/* Content area: the wrappers that painted one flat background become transparent; the 12px between them and the channel list is taken off the list (`right` on #sidebar-nav), since a margin here is laid out twice for two frames after each channel switch; and the column holding the header and the chat row gets the 12px between them. */
+#app-body > div > div:not([id]) { background: transparent; border-width: 0; margin-top: 7px; }
+#app-body > div > div:not([id]) > div:not([id]):nth-child(1) { background: transparent; gap: 12px; }
+
+/* The DM profile stands 12px off the chat. */
+#side-panel-dm-profile { margin-left: 12px; }
+
+/* The member list's slot stands 1px off the chat; 11px more makes the 12px gap, and `width: auto` keeps its right edge at the window's padding. */
+#member-list-aside { width: auto; margin-left: 11px; }
+/* The forum sits lower than the chat by the content's top margin; placed in its slot, it starts 12px under the header and keeps its bottom. */
+#forum-page { position: absolute; top: -7px; bottom: 0; left: 0; right: 0; width: auto; height: auto; }
+/* A thread or forum post open beside the chat: its header and chat become panels with the 12px gap, like the channel's. Its slot (no ID) paints the panel color and stands 1px inside the content's edges, and 9px off the forum; without its padding and with 4px on the left, the panels line up with the rest. The slot and the pane would clip the header's label. */
+#app-body > div > div > div > div:not([id]) > div:not([id]):nth-child(2) { background: transparent; padding: 0 0 0 4px; border-width: 0; overflow: visible; }
+#thread-pane { gap: 12px; overflow: visible; }
+/* It and the forum sit lower than the chat by the content's top margin, as the Friends header does. */
+#member-list-aside { margin-top: -7px; }
+
+/* Chat and input as two panels (system24's "separated" chat bar). chat-pane is a column: the message list (child 2) becomes one panel and the input's wrapper (child 3), which Discord pulls 16px up over the list, sits 12px below it. The list's panel has no ID, so it cannot have a hover border (`:hover` goes on a container with an ID); the input's is drawn on the box inside `#composer-area`, whose label then cuts its border. */
+/* animosity: the chat's outline is #chat-pane's background through a clear border, so it lights up. The input's wrapper covers the rest of it in the backdrop color, leaving 2px above it as the chat's bottom line and the 12px gap below that. Hovering the input lights the chat too (it is inside #chat-pane). */
+#chat-pane { background: var(--system24-border); border: 2px solid transparent; border-radius: 0; }
+#chat-pane:hover { background: var(--param-accent); }
+#chat-pane > div:nth-child(2) { background: var(--system24-bg-4); border-width: 0; }
+#chat-pane > div:nth-child(3) { margin: 2px -2px -2px -2px; padding-top: 10px; background: var(--system24-bg-4); }
+
+/* The message list ends 40px above its bottom to clear the overlapping input and the typing row; with the input outside, the typing row (24px) and a little air are enough. (A Mana layout node, not a container.) */
+#chat-rows > node { padding-bottom: 28px; }
+#composer-area { padding: 0; background: var(--system24-border); border: 2px solid transparent; border-radius: 0; }
+/* animosity: the input's outline is #composer-area's own background showing through a clear border, so it can light up (hover only works on a container with an ID). The typing row's empty slot would sit inside the outline; Discord draws the typing row from an overlay of its own. */
+#composer-area:hover { background: var(--param-accent); }
+#composer-area > div:not([id]):nth-child(3) { display: none; }
+/* The input's box is rendered by a component, which gives it no position: it is the container without an ID that is not the third child, the empty slot for the typing row. */
+#composer-area > div:not([id]):not(:nth-child(3)) { background: var(--system24-bg-4); border-width: 0; border-radius: 0; }
+#composer-area > div:not([id]):not(:nth-child(3)) > div:nth-child(2) { background: var(--system24-bg-4); border-radius: 0; }
+/* Discord's own 1px outline just inside the panel's, which doubled up into a lighter line along its inner edge. */
+#composer-area > ColorLayer::box { border-width: 0; }
+
+/* "… is typing" sits on the input's top edge; it is moved up into the bottom of the message panel (12px gap, 2px border). Discord paints it from an overlay of its own (root-typing-cover), not from the empty slot it keeps for it in composer-area. */
+#typing-row { position: relative; top: -14px; }
+
+/* Friends page: header, people column and Active Now as panels. */
+#friends-main, #friends-main > div:nth-child(2) { background: transparent; }
+/* The Friends header sits lower than the channel header by the content's top margin; this lines them up. */
+#friends-header { height: 49px; margin-top: -7px; margin-bottom: 12px; }
+#friends-active-now { margin-left: 12px; }
+
+/* Panel labels: system24's names on the panels' top borders, each on a patch of the background that cuts the line. A label is the last child of a container with an ID and stands 8px above and 8px right of the panel's corner: `left` counts from inside the side border, where the panel has one. They are a setting (`@param`). The server rail has none: the window's traffic lights sit on that corner. */
+#sidebar-nav::after,
+#user-panels::after,
+#friends-header::after,
+#friends-tab-panel::after,
+#friends-active-now::after,
+#channel-header::after,
+#member-list-aside::after,
+#forum-page::after,
+#thread-header::after,
+#chat-pane::after,
+#composer-area::after {
+  position: absolute;
+  top: -8px;
+  left: 8px;
+  padding: 0 4px;
+  background: var(--system24-bg-4);
+  opacity: var(--param-labels);
+  color: var(--system24-text-5);
+  font-family: "DM Mono";
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 16px;
+}
+#sidebar-nav::after,
+#friends-header::after,
+#friends-tab-panel::after,
+#friends-active-now::after,
+#channel-header::after,
+#member-list-aside::after,
+#forum-page::after,
+#thread-header::after { left: 6px; }
+#sidebar-nav::after { content: "channels"; top: 2px; }
+#user-panels::after { content: "user"; top: -10px; left: 6px; }
+#friends-header::after { content: "friends"; }
+#friends-tab-panel::after { content: "list"; }
+#friends-active-now::after { content: "activity"; }
+#channel-header::after { content: "channel"; }
+#member-list-aside::after { content: "members"; }
+#chat-pane::after { content: "chat"; }
+#forum-page::after { content: "forum"; }
+#thread-header::after { content: "thread"; }
+#composer-area::after { content: "input"; }
+#chat-pane::after, #composer-area::after { top: -10px; left: 6px; }
+
+/* The row and the frames around the content cut what is inside them at their edges, which is where the top row's panels begin. Their labels reach 6px above. */
+#app-body > div, #app-body > div > div:not([id]), #app-body > div > div:not([id]) > div:not([id]):nth-child(1) { overflow: visible; }
+
+/* APP tag in the member list and OFFICIAL tag in the DM list: accent with dark text. */
+#member-app-tag, #dm-official { background: var(--system24-accent-2); color: var(--system24-text-0); }
+#member-app-tag svg, #dm-official svg { color: var(--system24-text-0); }
+
+/* New-messages bar: a full-width accent strip 8px below the top of the chat, as in system24. */
+/* The banner over the server a newcomer must finish joining ("You must complete a few more steps…"): a panel with the 12px gap under it, its left edge in line with the channel list's (which stands that far into its slot). Its container has no place or ID, so the rule names the component that renders it. */
+PendingGuildMemberNotice > div { border: 2px solid var(--system24-border); margin-bottom: 12px; margin-left: 7.5px; width: auto; flex-shrink: 1; min-width: 0; }
+
+#new-messages-bar-controls { top: 8px; }
+#new-messages-bar-controls::box { background: var(--system24-accent-3); border-radius: 0; }
+#mark-as-read:hover { background: var(--system24-accent-4); }
+
+/* The theme's `white` is dark (it sits on accent fills). The server name over a banner uses it too and has to stay light. */
+#guild-header > div:nth-child(2) > div:nth-child(2) > div:nth-child(2) #mana-text { color: var(--system24-text-1); }
+#guild-header > div:nth-child(3) svg { color: var(--system24-text-1); }
+
+/* animosity: the channel list lights up (last, since a later rule wins). */
+#channel-list-drop:hover, #dm-list-box:hover { border-color: var(--param-accent); }
+
+/* Glass panels: the outline is a real border instead of a filled backing, so the
+   robot shows through and hovering lights only the edge (system24's accent border). */
+#friends-header, #friends-tab-panel, #friends-active-now, #channel-header,
+#member-list-aside, #forum-page, #thread-header, #chat-pane, #composer-area, #user-panels {
+  background: rgb(0 0 0 / 50%);
+  border: 2px solid var(--param-border)33;
+}
+#friends-header:hover, #friends-tab-panel:hover, #friends-active-now:hover, #channel-header:hover,
+#member-list-aside:hover, #forum-page:hover, #thread-header:hover, #chat-pane:hover,
+#composer-area:hover, #user-panels:hover {
+  background: rgb(0 0 0 / 50%);
+  border-color: var(--param-accent);
+}
+#friends-header::before, #friends-tab-panel::before, #friends-active-now::before, #channel-header::before,
+#member-list-aside::before, #forum-page::before, #thread-header::before, #user-panels::before {
+  background: transparent;
+}
+#chat-pane > div:nth-child(2), #chat-pane > div:nth-child(3) { background: transparent; }
+/* Labels sit on a solid black patch so the line doesn't run through them. */
+#sidebar-nav::after, #user-panels::after, #friends-header::after, #friends-tab-panel::after,
+#friends-active-now::after, #channel-header::after, #member-list-aside::after, #forum-page::after,
+#thread-header::after, #chat-pane::after, #composer-area::after { background: #000000; }
+
+/* Nothing red: Discord's red ("critical") colours become the purple accent. Filled red things
+   (hang up, muted toggles, ping badges) go black with a purple outline and purple icon/text,
+   like the robot; small icons and status dots go purple. */
+:root {
+  --control-critical-primary-background-default: #000000;
+  --control-critical-primary-background-hover: #12062b;
+  --control-critical-primary-background-active: #1d0a44;
+  --control-critical-primary-border-default: var(--param-accent);
+  --control-critical-primary-border-hover: var(--param-accent);
+  --control-critical-primary-border-active: var(--param-accent);
+  --control-critical-primary-icon-default: var(--param-accent);
+  --control-critical-primary-icon-hover: var(--param-accent);
+  --control-critical-primary-icon-active: var(--param-accent);
+  --control-critical-primary-text-default: var(--param-accent);
+  --control-critical-primary-text-hover: var(--param-accent);
+  --control-critical-primary-text-active: var(--param-accent);
+  --togglebutton-critical-background-selected: #000000;
+  --togglebutton-critical-background-selected-hover: #12062b;
+  --togglebutton-critical-border-active: var(--param-accent);
+  --togglebutton-critical-border-selected: var(--param-accent);
+  --togglebutton-critical-icon-default: var(--param-accent);
+  --togglebutton-critical-icon-hover: var(--param-accent);
+  --togglebutton-critical-icon-selected: var(--param-accent);
+  --togglebutton-critical-icon-selected-hover: var(--param-accent);
+  --badge-notification-background: var(--param-accent);
+  --badge-notification-border: var(--param-accent);
+  --badge-notification-text: #000000;
+  --badge-critical-background: var(--param-accent);
+  --badge-critical-border: var(--param-accent);
+  --badge-critical-text: #000000;
+  --background-voice-muted: var(--param-accent)33;
+  --border-voice-muted: var(--param-accent);
+  --background-critical: var(--param-accent)26;
+  --background-feedback-critical: var(--param-accent)26;
+  --background-feedback-mod-critical: var(--param-accent)1a;
+  --border-critical: var(--param-accent);
+  --text-critical: var(--param-accent);
+  --toast-critical-background: #000000;
+  --toast-critical-border: var(--param-accent);
+  --button-danger-background-disabled: var(--param-accent)55;
+  --icon-feedback-notification: var(--param-accent);
+  --status-dnd: var(--param-accent);
+}
+@shader background {
+   fn rot2(a: f32) -> mat2x2f {
+      let c = cos(a); let s = sin(a);
+      return mat2x2f(c, s, -s, c);
+   }
+   fn hash1(x: f32) -> f32 { return fract(sin(x * 91.345) * 47453.5453); }
+   fn hash2(p: vec2f) -> f32 { return fract(sin(dot(p, vec2f(127.1, 311.7))) * 43758.5453); }
+
+   // A segment from a to b, stroke w.
+   fn seg(p: vec2f, a: vec2f, b: vec2f, w: f32) -> f32 {
+      let pa = p - a; let ba = b - a;
+      let k = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0);
+      return length(pa - ba * k) - w * 0.5;
+   }
+   // Envelope of an event: 1 right when it happens, falling off over `dur` seconds.
+   // The event fields are read as seconds since the event (see the debug view).
+   fn env(since: f32, dur: f32) -> f32 {
+      let x = clamp(since / dur, 0.0, 1.0);
+      return (1.0 - x) * (1.0 - x) * step(0.0, since) * step(since, dur);
+   }
+   fn ink(d: f32, aa: f32) -> f32 { return 1.0 - smoothstep(-aa, aa, d); }
+
+
+   // ---------- drawing him ----------
+   // He is built from about fifty solid shapes (limbs and muscles), each drawn as a real 3D
+   // ellipsoid or tapered limb seen from the front. The one nearest the viewer wins. Units:
+   // 1 = R; x right, y DOWN, z toward the viewer.
+   // n, in a way the shader compiler cannot see through: it unrolls every loop whose length it
+   // knows, and this shader then takes 12 s to compile instead of a couple.
+   fn often(n: i32) -> i32 { return select(0, n, sunbird.resolution.x > 1.0); }
+   var<private> gZ: f32;    // depth of what is on top so far
+   var<private> gN: vec3f;  // which way it faces
+   var<private> gG: vec3f;  // wood grain: across, along, seed
+   var<private> gM: i32;    // 0 wood, 1 shorts, 2 bat, 3 cut end of the log, 4 fist, 5 waistband
+   var<private> gSh: f32;   // shadow from something just in front
+   var<private> gCr: f32;   // crease where two shapes meet
+   var<private> gD: f32;    // distance to his outline
+   var<private> gP: vec4f;  // paint on top (the face)
+   var<private> gE: vec3f;  // light of its own (the eyes)
+   var<private> gAA: f32;   // one pixel
+
+   fn ry(v: vec3f, a: f32) -> vec3f { let c = cos(a); let s = sin(a); return vec3f(v.x * c + v.z * s, v.y, v.z * c - v.x * s); }
+   fn rz(v: vec3f, a: f32) -> vec3f { let c = cos(a); let s = sin(a); return vec3f(v.x * c - v.y * s, v.x * s + v.y * c, v.z); }
+
+   // His joints this frame; everything hangs off these. Left is -1, right is 1, as you see him.
+   var<private> jPel: vec3f;  var<private> jCh: vec3f;  var<private> jHd: vec3f;
+   var<private> jHip: array<vec3f, 2>;  var<private> jKn: array<vec3f, 2>;  var<private> jFt: array<vec3f, 2>;
+   var<private> jS: array<vec3f, 2>;  var<private> jE: array<vec3f, 2>;  var<private> jH: array<vec3f, 2>;
+   var<private> jFlex: vec2f;     // how bent each arm is
+   var<private> jBat: vec3f;      // which way the bat points
+   var<private> jC: vec4f;        // the chest's turn: cos and sin of its yaw, then of its roll
+   var<private> jT: vec4f;        // roll of the body, yaw of the head, roll of the head, squeeze of a held click
+   var<private> jBrow: f32;       // one brow up while someone types
+   var<private> jF: vec3f;        // face: height of the nose, tilt of the log, lift of the brows
+   fn onCh(v: vec3f) -> vec3f {
+      let a = vec3f(v.x * jC.x + v.z * jC.y, v.y, v.z * jC.x - v.x * jC.y);
+      return jCh + vec3f(a.x * jC.z - a.y * jC.w, a.x * jC.w + a.y * jC.z, a.z);
+   }
+   fn onHd(v: vec3f, z: f32) -> vec3f { return jHd + rz(v, jT.z) + vec3f(0.0, 0.0, z); }
+   fn lean(a: vec3f, b: vec3f) -> f32 { return atan2(b.y - a.y, b.x - a.x) - 1.5707963; }
+
+   // One shape at a time. A limb runs from cA (w: thickness) to cB (w: thickness); a muscle sits
+   // at cA with half sizes cB. cC: material, grain seed, turn, 1 for a muscle.
+   var<private> cA: vec4f;  var<private> cB: vec4f;  var<private> cC: vec4f;
+   fn limb(a: vec3f, b: vec3f, ra: f32, rb: f32) { cA = vec4f(a, ra); cB = vec4f(b, rb); }
+   fn musc(c: vec3f, r: vec3f, turn: f32) { cA = vec4f(c, 0.0); cB = vec4f(r, 0.0); cC.z = turn; cC.w = 1.0; }
+   fn shape(k: i32, i: i32) {
+      let sd = f32(i) * 2.0 - 1.0;
+      let hp = jHip[i]; let kn = jKn[i]; let ft = jFt[i];
+      let S = jS[i]; let E = jE[i]; let H = jH[i];
+      let fd = normalize(H.xy - E.xy);
+      let ot = normalize(vec2f(E.y - S.y, S.x - E.x)) * sd;   // out of the upper arm, biceps side
+      let al = select(vec2f(-fd.y, fd.x), jBat.xy, i == 0);   // the fingers stack this way
+      let cu = vec2f(-al.y, al.x);
+      let B = jT.x;
+      cC = vec4f(0.0, f32(k) * 2.0 + sd, 0.0, 0.0);
+      switch (k) {
+         case 0: { limb(kn, ft, 0.16, 0.095); }
+         case 1: { musc(mix(kn, ft, 0.30) + vec3f(0.07 * sd, 0.0, 0.03), vec3f(0.15, 0.31, 0.17), lean(kn, ft)); }
+         case 2: { musc(mix(kn, ft, 0.33) + vec3f(-0.075 * sd, 0.0, 0.02), vec3f(0.12, 0.28, 0.16), lean(kn, ft)); }
+         case 3: { musc(ft + vec3f(0.08 * sd, 0.09, 0.14), vec3f(0.21, 0.10, 0.28), 0.12 * sd); }
+         case 4: { limb(hp, kn, 0.30, 0.17); }
+         case 5: { musc(mix(hp, kn, 0.72) + vec3f(0.11 * sd, 0.0, 0.05), vec3f(0.17, 0.30, 0.19), lean(hp, kn) - 0.10 * sd); }
+         case 6: { musc(mix(hp, kn, 0.78) + vec3f(-0.10 * sd, 0.0, 0.05), vec3f(0.14, 0.24, 0.18), lean(hp, kn) + 0.16 * sd); }
+         case 7: { musc(kn + vec3f(0.0, 0.0, 0.10), vec3f(0.105, 0.115, 0.10), 0.0); }
+         // his shorts
+         case 8: { limb(hp + vec3f(0.0, 0.0, 0.08), mix(hp, kn, 0.46) + vec3f(0.02 * sd, 0.0, 0.10), 0.35, 0.36); cC.x = 1.0; }
+         case 9: { musc(jPel + vec3f(0.0, 0.02, 0.10), vec3f(0.58, 0.37, 0.42), B * -0.4); cC.x = 1.0; }
+         // body: ribs, waist, lats, sides, six abs, neck, chest
+         case 10: { musc(onCh(vec3f(0.0, 0.06, -0.14)), vec3f(0.80, 0.74, 0.42), B); }
+         case 11: { musc(mix(jCh, jPel, 0.60) + vec3f(0.0, 0.0, -0.05), vec3f(0.47, 0.64, 0.36), B * 0.7); }
+         case 12: { musc(onCh(vec3f(0.60 * sd, 0.20, -0.10)), vec3f(0.24, 0.56, 0.28), B + 0.30 * sd); }
+         case 13: { musc(onCh(vec3f(0.43 * sd, 0.62, 0.06)), vec3f(0.14, 0.34, 0.20), B + 0.20 * sd); }
+         case 14, 15, 16: {
+            let j = f32(k - 14);
+            musc(onCh(vec3f((0.168 - 0.012 * j) * sd, 0.37 + 0.222 * j, 0.31 - 0.02 * j)), vec3f(0.172, 0.122, 0.14), B - 0.10 * sd);
+         }
+         case 17: { limb(onCh(vec3f(0.18 * sd, -0.66, 0.0)), onCh(vec3f(0.80 * sd, -0.42, -0.02)), 0.24, 0.20); }
+         case 18: { musc(onCh(vec3f(0.385 * sd, -0.10, 0.24)), vec3f(0.44, 0.33, 0.27), B - 0.12 * sd + 0.05 * jT.w * sd); }
+         // the bat: grip, barrel, knob
+         case 19: { limb(jH[0] - jBat * 0.26, jH[0] + jBat * 0.35, 0.055, 0.060); cC.x = 2.0; }
+         case 20: { limb(jH[0] + jBat * 0.35, jH[0] + jBat * 1.45, 0.060, 0.150); cC.x = 2.0; }
+         case 21: { musc(jH[0] - jBat * 0.28, vec3f(0.085, 0.05, 0.085), atan2(jBat.y, jBat.x) - 1.5707963); cC.x = 2.0; }
+         // nose and brows stand out of the log and turn with it
+         case 22: {
+            let f = vec3f(sin(jT.y), 0.0, cos(jT.y));
+            limb(onHd(f * 0.45 + vec3f(0.0, jF.x + jF.y * 0.45 - 0.06, 0.0), 0.19), onHd(f * 0.525 + vec3f(0.0, jF.x + jF.y * 0.45 + 0.185, 0.0), 0.20), 0.035, 0.066);
+         }
+         case 23: {
+            let a0 = jT.y + sd * 0.90;
+            let a1 = jT.y + sd * 0.16;
+            let u = jF.z - 0.05 * jBrow * step(0.0, sd);
+            limb(onHd(vec3f(sin(a0), jF.y * cos(a0), cos(a0)) * 0.45 + vec3f(0.0, jF.x - 0.30 + u, 0.0), 0.20),
+                 onHd(vec3f(sin(a1), jF.y * cos(a1), cos(a1)) * 0.45 + vec3f(0.0, jF.x - 0.14 + u * 1.4, 0.0), 0.215), 0.032, 0.058);
+         }
+         // arms: the triceps hang off the underside, the biceps peak on top as they bend
+         case 24: { limb(S, E, 0.21, 0.16); }
+         case 25: { musc(mix(S, E, 0.50) + vec3f(-ot * 0.085, 0.0), vec3f(0.15, 0.31, 0.18), lean(S, E)); }
+         case 26: { musc(mix(S, E, 0.56) + vec3f(ot * (0.07 + 0.085 * jFlex[i]), 0.07), vec3f(0.165 + 0.055 * jFlex[i], 0.30 - 0.04 * jFlex[i], 0.19), lean(S, E)); }
+         case 27: { limb(E, H, 0.155, 0.095); }
+         case 28: { musc(mix(E, H, 0.33) + vec3f(vec2f(fd.y, -fd.x) * sd * 0.05, 0.03), vec3f(0.170, 0.32, 0.17), lean(E, H)); }
+         case 29: { musc(S + vec3f(0.03 * sd, -0.02, 0.03), vec3f(0.33, 0.355, 0.33), lean(S, E) * 0.6 + 0.2 * sd); }
+         // a fist: the palm, four curled fingers and a thumb over them
+         case 30: { musc(H, vec3f(0.150, 0.150, 0.14), lean(E, H)); }
+         case 35: { limb(H + vec3f(-al * 0.13 - cu * 0.10, 0.11), H + vec3f(al * 0.03 - cu * 0.06, 0.19), 0.050, 0.042); }
+         default: {
+            let o = (f32(k - 31) - 1.5) * 0.078;
+            limb(H + vec3f(al * o - cu * 0.085, 0.10), H + vec3f(al * o + cu * 0.085, 0.13), 0.050, 0.047);
+         }
+      }
+   }
+
+   // Finds which shape is on top at p (gW, -1 for the head, which is drawn before this), with the
+   // creases and shadows around it. The last round comes back to that shape for its surface.
+   var<private> gW: i32;
+   fn shapes(p: vec2f) {
+      var z = gZ;
+      var w = -1;
+      var cr = 0.0;
+      var sh = 0.0;
+      var dm = gD;
+      let last = often(72);
+      for (var j = 0; j <= last; j++) {
+         let i = select(j, w, j == last);
+         if (i < 0) { break; }
+         // the ones there is only one of
+         if ((i & 1) == 1 && ((0x780E00u >> u32(i >> 1u)) & 1u) == 1u && i < 64) { continue; }
+         // skip what is nowhere near: legs, torso, face, fingers
+         let k0 = i >> 1u;
+         if (j != last) {
+            if (k0 < 9 && p.y < jPel.y - 0.75) { continue; }
+            if (k0 > 11 && k0 < 19 && (abs(p.x - jCh.x) > 1.45 || abs(p.y - jCh.y) > 1.5)) { continue; }
+            if ((k0 == 22 || k0 == 23) && distance(p, jHd.xy) > 0.75) { continue; }
+            if (k0 > 30 && distance(p, jH[i & 1].xy) > 0.45) { continue; }
+         }
+         shape(k0, i & 1);
+         let o = p - cA.xy;
+         var d = 0.0;
+         var zc = cA.z;
+         var h = 0.0;
+         var n = vec3f(0.0);
+         var g = vec2f(0.0);
+         if (cC.w > 0.5) {
+            let co = cos(cC.z); let si = sin(cC.z);
+            g = vec2f(o.x * co + o.y * si, o.y * co - o.x * si);
+            let e = g / cB.xy;
+            let k = e / cB.xy;
+            let l2 = dot(e, e);
+            h = sqrt(max(1.0 - l2, 0.0));
+            n = vec3f(k.x * co - k.y * si, k.x * si + k.y * co, h / cB.z + 1e-4);
+            h *= cB.z;
+            d = (l2 - 1.0) / max(2.0 * length(k), 1e-3);
+         } else {
+            let ab = cB.xy - cA.xy;
+            let l2 = max(dot(ab, ab), 1e-4);
+            let k = clamp(dot(o, ab) / l2, 0.0, 1.0);
+            let r = mix(cA.w, cB.w, k);
+            let q = o - ab * k;
+            zc = mix(cA.z, cB.z, k);
+            h = sqrt(max(r * r - dot(q, q), 0.0));
+            d = length(q) - r;
+            n = vec3f(q, h + 1e-4);
+            g = vec2f((q.x * ab.y - q.y * ab.x) / sqrt(l2), k * distance(cA.xyz, cB.xyz));
+         }
+         if (j == last) {
+            gN = normalize(n); gG = vec3f(g, cC.y); gM = i32(cC.x);
+            break;
+         }
+         dm = min(dm, d);
+         if (d < gAA) {
+            let gap = zc + h - z;
+            let c = 1.0 - clamp(abs(gap) / 0.055, 0.0, 1.0);
+            if (gap > 0.0) { z = zc + h; w = i; sh = 0.0; cr = c; } else { cr = max(cr, c); }
+         } else if (zc > z - 0.12) {
+            sh = max(sh, exp(-d * 11.0));
+         }
+      }
+      gZ = z; gW = w; gCr = cr; gSh = sh; gD = dm;
+   }
+
+   fn vn(p: vec2f) -> f32 {
+      let i = floor(p);
+      let f = fract(p);
+      let u = f * f * (3.0 - 2.0 * f);
+      return mix(mix(hash2(i), hash2(i + vec2f(1.0, 0.0)), u.x), mix(hash2(i + vec2f(0.0, 1.0)), hash2(i + vec2f(1.0, 1.0)), u.x), u.y);
+   }
+
+   // ---------- his face, on the curved front of the log ----------
+   // q: across and down the surface. gaze: where the eyes point. eye: 0 shut .. 1 .. wide.
+   fn face(q: vec2f, gaze: vec2f, eye: f32, shout: f32, glowC: vec3f, power: f32) {
+      let ax = abs(q.x);
+      let sx = sign(q.x);
+      let dark = vec3f(0.10, 0.05, 0.035);
+      // eye sockets, sunk and dark
+      let e0 = rot2(-0.30 * sx) * (q - vec2f(0.195 * sx, -0.075)) / 1.22;
+      let sock = length(e0 / vec2f(0.19, 0.13));
+      gP = vec4f(dark, 0.75 * (1.0 - smoothstep(0.55, 1.15, sock)));
+      // the eye itself: an almond, flat on top like the brow presses on it
+      let hw = 0.135;
+      let hh = 0.082 * max(eye, 0.03);
+      let y = e0.y - 0.01;
+      let lid = select(1.0, 0.62, y < 0.0 && eye < 1.05);
+      let d = (abs(y) / (hh * lid) + (e0.x / hw) * (e0.x / hw) - 1.0) * hh * 0.6;
+      let on = 1.0 - smoothstep(-gAA, gAA, d);
+      let ic = vec2f(gaze.x * 0.055, gaze.y * 0.035);
+      let iq = (q - vec2f(0.195 * sx, -0.07) - ic) / 1.22;
+      let ir = length(iq);
+      let an = atan2(iq.y, iq.x);
+      let swirl = 0.5 + 0.5 * sin(an * 3.0 + ir * 90.0 - sunbird.time * 2.5);
+      var c = mix(vec3f(0.80, 0.74, 1.0), glowC * 0.55, smoothstep(0.085, 0.14, length(e0)));
+      c = mix(mix(glowC, vec3f(0.85, 0.75, 1.0), 0.55 * swirl), c, smoothstep(0.068, 0.074, ir));
+      c = mix(vec3f(0.12, 0.03, 0.3), c, smoothstep(0.004, 0.012, abs(ir - 0.071)));
+      c = mix(vec3f(0.02, 0.0, 0.06), c, smoothstep(0.022, 0.03, ir));
+      c = mix(vec3f(1.0), c, smoothstep(0.010, 0.018, length(iq + vec2f(0.026, 0.026))));
+      gP = vec4f(mix(gP.rgb, c, on), max(gP.a, on));
+      gP = mix(gP, vec4f(dark * 0.5, 1.0), 1.0 - smoothstep(0.008, 0.02, abs(d)));
+      gE = c * on * 0.55 * power + glowC * exp(-max(d, 0.0) * 13.0) * 0.5 * power * clamp(eye, 0.0, 1.0);
+      // folds from the nose to the corners of the mouth, and under the eyes
+      let fold = min(seg(vec2f(ax, q.y), vec2f(0.085, 0.215), vec2f(0.215, 0.37), 0.0), seg(vec2f(ax, q.y), vec2f(0.09, 0.075), vec2f(0.24, 0.045), 0.0) + 0.004);
+      gP = mix(gP, vec4f(dark, 0.8), (1.0 - smoothstep(0.004, 0.02, fold)) * 0.7);
+      // the mouth: a smug line that opens to shout
+      let mx = q.x / 0.20;
+      let my = q.y - 0.415 + 0.035 * mx * mx + 0.022 * mx;
+      let mh = 0.013 + 0.075 * shout;
+      let md = (abs(my) / mh + mx * mx - 1.0) * mh * 0.7;
+      var mc = vec3f(0.05, 0.01, 0.03);
+      mc = mix(mc, vec3f(0.93, 0.88, 0.80), smoothstep(0.02, 0.03, shout * 0.1 - (my + mh)  + 0.02) * step(0.3, shout));
+      let mo = 1.0 - smoothstep(-gAA, gAA * 1.5, md);
+      gP = mix(gP, vec4f(mc, 1.0), mo);
+      gP = mix(gP, vec4f(dark, 0.6), (1.0 - smoothstep(0.004, 0.022, abs(my - mh - 0.05) + max(abs(mx) - 0.45, 0.0))) * 0.6);
+   }
+
+   // ---------- lightning ----------
+   fn zig(x: f32) -> f32 { let i = floor(x); return mix(hash1(i), hash1(i + 1.0), fract(x)) - 0.5; }
+   // brightness of a bolt from a to b (in CSS px); amp: how far it strays, w: core width
+   fn bolt(p: vec2f, a: vec2f, b: vec2f, seed: f32, amp: f32, w: f32) -> f32 {
+      let ab = b - a;
+      let L = max(length(ab), 1.0);
+      let u = ab / L;
+      let q = vec2f(dot(p - a, u), (p.y - a.y) * u.x - (p.x - a.x) * u.y);
+      if (abs(q.y) > amp + L * 0.14 + 180.0 || q.x < -200.0 || q.x > L + 200.0) { return 0.0; }
+      let k = q.x / L;
+      let kc = clamp(k, 0.0, 1.0);
+      let e = sqrt(max(4.0 * kc * (1.0 - kc), 0.0));
+      let n = L / 95.0;
+      let o = (zig(kc * n + seed) + 0.5 * zig(kc * n * 2.7 + seed * 1.7) + 0.22 * zig(kc * n * 7.0 + seed * 2.3)) * amp * e;
+      let past = max(max(-q.x, q.x - L), 0.0);
+      let d = length(vec2f((q.y - o) * 0.75, past));
+      // one branch, splitting off part of the way
+      let k0 = 0.2 + 0.45 * hash1(seed + 3.0);
+      let kb = (k - k0) / 0.33;
+      let ob = o + clamp(kb, 0.0, 1.0) * L * 0.13 * sign(hash1(seed + 9.0) - 0.5) + zig(kc * n * 3.1 + seed * 3.7) * amp * 0.35 * clamp(kb, 0.0, 1.0);
+      let db = abs(q.y - ob) * 0.75 + max(max(-kb, kb - 1.0), 0.0) * 400.0;
+      let wb = w * 0.55 * (1.0 - 0.7 * clamp(kb, 0.0, 1.0));
+      return exp(-max(d - w * 0.4, 0.0) / (w * 0.7)) + 0.20 * w * 3.0 / (d + w * 3.0) * exp(-d / 70.0)
+           + 0.8 * exp(-max(db - wb * 0.4, 0.0) / (wb * 0.8 + 0.15));
+   }
+
+   // the bolts of this frame, drawn by one loop as well
+   var<private> bA: array<vec4f, 16>;   // from, to
+   var<private> bB: array<vec4f, 16>;   // seed, how far it strays, width, brightness
+   var<private> bK: i32;
+   fn zapTo(a: vec2f, b: vec2f, seed: f32, amp: f32, w: f32, power: f32) {
+      bA[bK] = vec4f(a, b); bB[bK] = vec4f(seed, amp, w, power); bK += 1;
+   }
+
+   // one made-up rune in a box of -1..1
+   fn rune(q: vec2f, id: f32) -> f32 {
+      var d = 9.0;
+      var a = vec2f(select(-0.55, 0.55, hash1(id) > 0.5), -0.85);
+      for (var i = 0; i < 4; i++) {
+         let h = hash1(id * 3.1 + f32(i) * 7.7);
+         let b = vec2f(select(-0.55, 0.55, fract(h * 7.0) > 0.5), floor(h * 2.999) * 0.85 - 0.85);
+         d = min(d, seg(q, a, b + vec2f(0.0, 0.001), 0.0));
+         a = b;
+      }
+      return d;
+   }
+
+   // A 0..1 value in two channels that survive an 8-bit buffer.
+   fn packV(v: f32) -> vec2f {
+      let c = clamp(v, 0.0, 0.9999) * 255.0;
+      return vec2f(floor(c) / 255.0, fract(c));
+   }
+   fn unpackV(h: vec2f) -> f32 { return (round(h.x * 255.0) + h.y) / 255.0; }
+   fn placed() -> bool { return px(7.0).y > 0.5; }
+   // Discord drops this memory when you tab out; the plugin keeps the spot in a setting, and it
+   // comes back from there: 1 + x (9 bits) + y (9 bits) + size (6 bits), 0 when there is none.
+   fn savedSpot() -> vec3f {
+      let v = u32(max(sunbird.param.place, 1.0)) - 1u;
+      return vec3f(f32(v & 511u) / 511.0, f32((v >> 9u) & 511u) / 511.0, 0.6 + f32((v >> 18u) & 63u) * 1.9 / 63.0);
+   }
+   fn lostSpot() -> bool { return !placed() && sunbird.param.place > 0.5; }
+   // Where the robot lives (0..1 of the window) and how big, as last placed.
+   fn homeN() -> vec2f {
+      if (!placed()) { return vec2f(0.5); }
+      let a = px(6.0);
+      return vec2f(unpackV(a.xy), unpackV(a.zw));
+   }
+   fn oldHomeN() -> vec2f {
+      if (!placed()) { return vec2f(0.5); }
+      let a = px(8.0);
+      return vec2f(unpackV(a.xy), unpackV(a.zw));
+   }
+   fn scaleN() -> f32 {
+      if (!placed()) { return 1.0; }
+      return clamp(px(7.0).x * 4.0, 0.6, 2.5);
+   }
+   // 0..1 through the 0.7 s teleport, 1 when there is none.
+   fn tpU() -> f32 {
+      if (!placed()) { return 1.0; }
+      return clamp(ago(px(7.0).zw) / 0.7, 0.0, 1.0);
+   }
+   // 0 while the mouse moves; fades in from 10 s to 15 s of stillness.
+   fn idleLevel() -> f32 {
+      return smoothstep(60.0, 64.0, ago(px(1.0).zw)) * (1.0 - clamp(sunbird.in_voice, 0.0, 1.0));
+   }
+   // Best guess at the text caret: the start of the message box plus one step per key
+   // typed since the last send (Discord doesn't tell themes where the caret is).
+   fn caret() -> vec2f {
+      let res = sunbird.resolution;
+      let s = sunbird.scale;
+      var secs = sunbird_buffer(vec2f(5.5, 0.5)).x * 60.0;
+      let x0 = res.x * 0.29;
+      return vec2f(min(x0 + secs * 45.0 * s, res.x * 0.68), res.y * 0.895);
+   }
+   // Where it wants to look this frame, before smoothing.
+   fn rawAim() -> vec2f {
+      let res = sunbird.resolution;
+      let t = sunbird.time;
+      let home = homeN() * res;
+      var aim = sunbird.mouse;
+      let typE = select(0.0, 1.0, sunbird.typing < 9.0);
+      let othE = env(sunbird.typing, 3.0);
+      let dmE = env(sunbird.dm, 2.2);
+      aim = mix(aim, vec2f(0.0, 0.0), clamp(dmE * 1.6, 0.0, 1.0));
+      return mix(aim, home, idleLevel());
+   }
+
+   // A time (mod 4096 s) packed into two channels that survive an 8-bit buffer.
+   fn packT(x: f32) -> vec2f {
+      let m = x % 4096.0;
+      return vec2f(floor(m / 16.0) / 255.0, fract(m / 16.0));
+   }
+   fn unpackT(v: vec2f) -> f32 { return round(v.x * 255.0) * 16.0 + v.y * 16.0; }
+   // Seconds since a packed time.
+   fn ago(v: vec2f) -> f32 {
+      var d = (sunbird.time % 4096.0) - unpackT(v);
+      if (d < -8.0) { d += 4096.0; }   // the clock wrapped; a hair under 0 is only rounding
+      return max(d, 0.0);
+   }
+   fn px(i: f32) -> vec4f { return sunbird_buffer(vec2f(i + 0.5, 0.5)); }
+
+   // Memory kept from frame to frame in the first pixels of the buffer:
+   //   0: smoothed gaze (xy)
+   //   1: last mouse position (xy) and when it last moved (zw)
+   //   2: smoothed press (x), button held last frame (y)
+   //   3: when the button was last released (xy)
+   //   12: smoothed loudness of the call (x)
+   @fragment
+   fn state(@builtin(position) pos: vec4f) -> @location(0) vec4f {
+      let i = floor(pos.x);
+      let first = sunbird.frame < 3.0;
+      if (pos.y > 1.0 || i > 12.0) { return vec4f(0.0); }
+      let m = sunbird.mouse / sunbird.resolution;
+      if (i > 11.5) {
+         let au = sunbird.audio;
+         let lv = clamp(max(max(au.x, au.y), max(au.z, au.w)), 0.0, 1.0) * clamp(sunbird.in_voice, 0.0, 1.0);
+         let was = px(12.0).x;
+         // up quickly, down slowly; the small push gets it all the way there in an 8-bit buffer
+         let to = was + (lv - was) * select(0.05, 0.16, lv > was) + clamp(lv - was, -0.0025, 0.0025);
+         return vec4f(select(clamp(to, 0.0, 1.0), 0.0, first), 0.0, 0.0, 1.0);
+      }
+      if (i > 5.5) {
+         // Moving it: double-click, then keep holding still for 0.8 s; drag outward to set
+         // its size, let go to send it there. Pixels: 6 home, 7 scale/placed/teleport time,
+         // 8 previous home, 9 press/release times, 10 armed/placing, 11 where the hold began.
+         let t = sunbird.time;
+         let down = sunbird.mouse_down > 0.5;
+         let wasDown = px(2.0).y > 0.5;
+         let pressStart = down && !wasDown;
+         let released = !down && wasDown;
+         let p9 = px(9.0);
+         let sinceRelease = ago(p9.zw);
+         let held = ago(p9.xy);
+         let a11 = px(11.0);
+         let anchor = vec2f(unpackV(a11.xy), unpackV(a11.zw));
+         let res = sunbird.resolution;
+         let wasArmed = px(10.0).x > 0.5;
+         let moved = distance(anchor * res, sunbird.mouse) > 30.0 * sunbird.scale;
+         let commit = released && wasArmed && held >= 1.0;
+         let base = 160.0 * sunbird.scale * sunbird.param.robot_size;
+         let drag = distance(anchor * res, sunbird.mouse);
+         if (i < 6.5) {
+            if (commit) { return vec4f(packV(anchor.x), packV(anchor.y)); }
+            if (lostSpot()) { let v = savedSpot(); return vec4f(packV(v.x), packV(v.y)); }
+            return px(6.0);
+         }
+         if (i < 7.5) {
+            let pr = px(7.0);
+            if (commit) {
+               var sc = select(1.0, pr.x * 4.0, pr.y > 0.5);
+               if (drag > 40.0 * sunbird.scale) { sc = clamp(drag / (base * 1.75), 0.6, 2.5); }
+               return vec4f(sc / 4.0, 1.0, packT(t));
+            }
+            if (lostSpot()) { return vec4f(savedSpot().z / 4.0, 1.0, packT(t + 2000.0)); }
+            return pr;
+         }
+         if (i < 8.5) {
+            if (commit) { let h = homeN(); return vec4f(packV(h.x), packV(h.y)); }
+            return px(8.0);
+         }
+         if (i < 9.5) {
+            if (first) { return vec4f(packT(t + 2000.0), packT(t + 2000.0)); }
+            return vec4f(select(p9.xy, packT(t), pressStart), select(p9.zw, packT(t), released));
+         }
+         if (i < 10.5) {
+            var armed = wasArmed;
+            if (pressStart) {
+               armed = true;
+            }
+            else if (down && armed && held < 1.0 && moved) { armed = false; }
+            else if (!down) { armed = false; }
+            let placing = armed && down && held >= 1.0;
+            return vec4f(select(0.0, 1.0, armed), select(0.0, 1.0, placing), select(0.0, clamp(held / 1.0, 0.0, 1.0), armed && down), 1.0);
+         }
+         if (pressStart) { return vec4f(packV(m.x), packV(m.y)); }
+         return a11;
+      }
+      if (i < 0.5) {
+         let raw = rawAim() / sunbird.resolution;
+         let k = mix(1.0, 0.025, clamp(sunbird.param.smoothness, 0.0, 1.0));
+         let g = select(mix(px(0.0).xy, raw, k), raw, first);
+         return vec4f(g, 0.0, 1.0);
+      }
+      if (i < 1.5) {
+         let prev = px(1.0);
+         let moved = distance(prev.xy, m) > 0.003 || first;
+         return vec4f(select(prev.xy, m, moved), select(prev.zw, packT(sunbird.time), moved));
+      }
+      if (i > 4.5) {
+         // seconds spent typing since the last send; the eye walks right with it
+         let prev = px(5.0);
+         var acc = prev.x * 60.0;
+         let typingNow = sunbird.typing < 9.0;
+         if (typingNow) { acc = acc + 1.0 / 60.0; }
+         if (sunbird.sent < 0.2 || sunbird.typing > 12.0 || first) { acc = 0.0; }
+         return vec4f(clamp(acc, 0.0, 60.0) / 60.0, 0.0, 0.0, 1.0);
+      }
+      if (i > 3.5) {
+         // the eye: its own, quicker follow, so it darts ahead of the squares
+         let raw = rawAim() / sunbird.resolution;
+         let k = mix(1.0, 0.09, clamp(sunbird.param.smoothness, 0.0, 1.0));
+         return vec4f(select(mix(px(4.0).xy, raw, k), raw, first), 0.0, 1.0);
+      }
+      if (i < 2.5) {
+         let prev = px(2.0);
+         let held = sunbird.mouse_down;
+         let k = select(0.12, 0.08, held > prev.x);
+         return vec4f(mix(prev.x, held, k), held, 0.0, 1.0);
+      }
+      let prev = px(3.0);
+      let released = px(2.0).y > 0.5 && sunbird.mouse_down < 0.5;
+      return vec4f(select(select(prev.xy, packT(sunbird.time + 2000.0), first), packT(sunbird.time), released), 0.0, 1.0);
+   }
+
+   @fragment
+   fn main(@builtin(position) pos: vec4f) -> @location(0) vec4f {
+      let res = sunbird.resolution;
+      let s = sunbird.scale;
+      let t = sunbird.time;
+      let P = sunbird.param;
+      let bc = P.bolt / max(max(P.bolt.r, max(P.bolt.g, P.bolt.b)), 0.05);
+      let hot = mix(bc, vec3f(1.0), 0.72);
+      let p = pos.xy;
+      let pc = p / s;
+      let rc = res / s;
+
+      // ---------- reactions ----------
+      let dmE = env(sunbird.dm, 2.2);
+      let menE = env(sunbird.mention, 1.6);
+      let msgE = env(sunbird.message, 0.6);
+      let sentE = env(sunbird.sent, 1.0);
+      let othE = env(sunbird.typing, 3.0);
+      let vcE = env(sunbird.voice_changed, 1.5);
+      let wow = max(dmE, menE);
+      let idle = idleLevel();
+      let awake = 1.0 - idle;
+      let press = px(2.0).x;
+      let relE = env(ago(px(3.0).xy), 0.7);
+      let hype = px(12.0).x;                       // smoothed loudness of the call
+
+      // where he stands, how big, and the jump between places
+      let tu = tpU();
+      let home = select(homeN(), oldHomeN(), tu < 0.4) * res;
+      let vis = select(smoothstep(0.45, 0.6, tu), 1.0 - smoothstep(0.1, 0.38, tu), tu < 0.4);
+      let R = 160.0 * s * P.robot_size * scaleN();
+      let q = (p - home) / R;
+
+      // where he looks: head and body follow the cursor, the eyes get there first
+      let hv = clamp((px(0.0).xy * res - home - vec2f(0.0, -1.7 * R)) / (res.y * 0.55), vec2f(-1.0), vec2f(1.0)) * P.curiosity;
+      let ev = clamp((px(4.0).xy * res - home - vec2f(0.0, -1.7 * R)) / (res.y * 0.4), vec2f(-1.0), vec2f(1.0));
+
+      // ---------- the dance: 16 beats, four moves ----------
+      let bt = t * 1.95 * P.dance;
+      let ph = bt * 3.14159265;
+      let sn = sin(ph);
+      let bob = abs(cos(ph));
+      let amp = P.moves * (0.72 + 0.55 * hype) * awake;
+      let cy = bt % 16.0;
+      var wB = smoothstep(3.7, 4.3, cy) * (1.0 - smoothstep(7.7, 8.3, cy));      // flex
+      var wC = smoothstep(7.7, 8.3, cy) * (1.0 - smoothstep(11.7, 12.3, cy));    // swing
+      var wD = smoothstep(11.7, 12.3, cy) * (1.0 - smoothstep(15.5, 16.0, cy));  // tung, tung, tung
+      wB = mix(wB, 1.0, press); wC *= 1.0 - press; wD *= 1.0 - press;
+      wB *= awake; wC *= awake; wD *= awake;
+      let wA = max(awake - wB - wC - wD, 0.0);                                   // pump
+      // the three hits land on 12.88, 13.88 and 14.88
+      let dc = cy - 12.0;
+      let du = fract(dc);
+      let up = select(smoothstep(0.05, 0.55, du) * (1.0 - smoothstep(0.70, 0.88, du)), 0.0, dc > 3.0);
+      let hs = dc - 0.88 - clamp(floor(dc - 0.88), 0.0, 2.0);
+      let hitE = select(0.0, exp(-hs * 3.2), dc > 0.88) * wD;
+      let hitN = floor(bt / 16.0) * 3.0 + clamp(floor(dc - 0.88), 0.0, 2.0);
+      let crouch = 0.05 * bob * amp + wD * 0.24 * (1.0 - up) + 0.10 * press + 0.10 * idle;
+
+      let hipX = (0.13 * sn * (wA + 0.5 * wB) + 0.24 * sn * wC) * amp - 0.10 * wD;
+      let pel = vec3f(hipX, 0.60 + crouch, 0.0);
+      let yawB = hv.x * 0.42 + 0.20 * sn * (wA - 1.1 * wC) * amp - 0.25 * wD * (1.0 - up);
+      let rolB = (0.09 * sn * wA - 0.15 * sn * wC) * amp - wD * (0.20 * (1.0 - up) - 0.06) + 0.035 * idle;
+      let breath = 0.012 * sin(t * (1.3 + 1.2 * awake));
+      let ch = pel + rz(vec3f(0.0, -1.20 + breath, 0.05), rolB * 0.6) + vec3f(-0.4 * hipX, 0.0, 0.0);
+      let rolH = -rolB * 0.7 + (0.08 * sin(ph + 0.6) * (wA + wC) + 0.03 * sn * wB) * amp + 0.10 * othE + 0.16 * idle;
+      let yawH = clamp(hv.x * 0.85, -0.95, 0.95);
+      let hd = ch + rz(ry(vec3f(0.0, -1.13 + 0.10 * idle, 0.16), yawB), rolB) + vec3f(0.0, 0.03 * bob * amp - 0.05 * sentE, 0.0);
+
+      // arms: angles from hanging straight down, outward. x upper arm, y forearm, z how far the
+      // hand comes forward, w the bat
+      var aR = vec4f(1.15 + 0.30 * sn * amp, 2.55 + 0.35 * sn * amp, 0.30, 3.55 + 0.25 * sn * amp) * wA
+             + vec4f(1.62 + 0.10 * sn * amp, 3.35 + 0.18 * sn * amp, 0.12, 2.75 + 0.15 * sn * amp) * wB
+             + vec4f(0.60 - 0.30 * sn * amp, 0.55 - 0.85 * sn * amp, 0.35, 1.45 - 0.9 * sn * amp) * wC
+             + mix(vec4f(0.85, 0.42, 0.45, 0.20), vec4f(2.45, 3.05, 0.10, 3.75), up) * wD
+             + vec4f(0.28, 0.12, 0.15, 0.10) * idle;
+      var aL = vec4f(1.15 - 0.30 * sn * amp, 2.55 - 0.35 * sn * amp, 0.30, 0.0) * wA
+             + vec4f(1.62 - 0.10 * sn * amp, 3.35 - 0.18 * sn * amp, 0.12, 0.0) * wB
+             + vec4f(0.60 + 0.30 * sn * amp, 0.55 + 0.85 * sn * amp, 0.35, 0.0) * wC
+             + vec4f(1.00, -0.75, 0.25, 0.0) * wD
+             + vec4f(0.28, 0.12, 0.15, 0.0) * idle;
+      let shR = ch + rz(ry(vec3f(-0.93, -0.30, 0.0), yawB), rolB);
+      let shL = ch + rz(ry(vec3f(0.93, -0.30, 0.0), yawB), rolB);
+      let elR = shR + vec3f(-sin(aR.x), cos(aR.x), 0.10) * 0.76;
+      let elL = shL + vec3f(sin(aL.x), cos(aL.x), 0.10) * 0.76;
+      let haR = elR + vec3f(-sin(aR.y), cos(aR.y), aR.z) * 0.74;
+      let haL = elL + vec3f(sin(aL.y), cos(aL.y), aL.z) * 0.74;
+      let bd = vec3f(-sin(aR.w), cos(aR.w), 0.12);
+      let tip = haR + bd * 1.45;
+      let tipP = (home + tip.xy * R) / s;
+      let headP = (home + (hd.xy + vec2f(0.0, -0.75)) * R) / s;
+
+      // ---------- background: purple energy ----------
+      let fp = vec2f(pc.x, pc.y) / 260.0;
+      let w1 = vn(fp * 1.1 + vec2f(0.0, t * 0.22));
+      let w2 = vn(fp * 2.3 + vec2f(w1 * 2.4 - t * 0.05, t * 0.45));
+      let w3 = vn(fp * vec2f(6.5, 3.0) + vec2f(w2 * 3.2, t * 0.95 + w1 * 2.0));
+      let wisp = pow(1.0 - abs(2.0 * w2 - 1.0), 5.0) * (0.35 + 0.65 * w3);
+      let off = (pc - home / s) / rc;
+      let rim = smoothstep(0.05, 0.75, length(off * vec2f(1.25, 0.9)));
+      var col = P.deep * (0.35 + 0.9 * w1) + bc * (0.20 * wisp * (0.35 + rim) + 0.05 * w3 * w1);
+      col *= P.energy * (0.75 + 0.35 * hype + 0.2 * hitE + 0.15 * wow);
+
+      // ---------- the rune circle behind him ----------
+      let cq = q - vec2f(0.0, -0.25);
+      let cr = length(cq) / (1.0 + 0.10 * vcE + 0.03 * hype + 0.03 * hitE);
+      if (P.runes > 0.5 && cr < 3.6) {
+         let an = atan2(cq.y, cq.x);
+         let px1 = s / R;
+         var rd = min(min(abs(cr - 2.02), abs(cr - 2.10)), min(abs(cr - 2.62), abs(cr - 3.25))) - 0.8 * px1;
+         let fr = fract((an + t * 0.07) / 6.2831853 + 1.0) * 26.0;
+         let gx = (fract(fr) - 0.5) * 2.0;
+         rd = min(rd, rune(vec2f(gx * 1.45, (cr - 2.36) / 0.165), floor(fr)) * 0.165 - 1.0 * px1);
+         let ft = fract((an - t * 0.05) / 6.2831853 + 1.0) * 72.0;
+         rd = min(rd, max(abs(fract(ft) - 0.5) / 72.0 * 6.2831853 * cr - 0.8 * px1, abs(cr - 3.18) - select(0.035, 0.075, floor(ft) % 6.0 < 0.5)));
+         // a six-pointed star, turning the other way
+         let ha = atan2(cq.y, cq.x) + t * 0.05;
+         let t1 = cr * cos(ha - 2.0943951 * floor(ha / 2.0943951 + 0.5));
+         let t2 = cr * cos(ha + 3.14159265 - 2.0943951 * floor((ha + 3.14159265) / 2.0943951 + 0.5));
+         rd = min(rd, min(abs(t1 - 1.01), abs(t2 - 1.01)) - 0.8 * px1 + step(2.02, cr) * 9.0);
+         let pw = 0.42 + 0.35 * hype + 0.5 * hitE + 0.5 * wow + 0.25 * msgE + 0.5 * vcE + 0.3 * press;
+         col += bc * (ink(rd, px1) * 0.75 + exp(-max(rd, 0.0) * 22.0) * 0.22) * pw * (1.0 - 0.45 * idle) * vis;
+      }
+
+      // ---------- lightning everywhere ----------
+      bK = 0;
+      let hC = home / s;
+      let Rc = R / s;
+      let zap = P.lightning * (0.80 + 0.6 * hype) * (1.0 - 0.6 * idle);
+      for (var i = 0; i < often(8); i++) {
+         // from the edges of the window in to the rune circle, all around, each on its own clock
+         let fi = f32(i);
+         let tt = t / (1.05 + 0.17 * fi) + fi * 0.37;
+         let n = floor(tt);
+         let u = tt - n;
+         let sd = n * 7.31 + fi * 31.7;
+         let a0 = 0.7853982 * (fi + hash1(sd) - 0.5);
+         let ed = vec2f(cos(a0), sin(a0));
+         let far = hC + ed * 0.66 * length(rc) * vec2f(1.0, 0.8);
+         let a1 = a0 + (hash1(sd + 5.0) - 0.5) * 1.5;
+         let near = hC + (vec2f(cos(a1), sin(a1)) * (1.7 + 0.5 * hash1(sd + 6.0)) - vec2f(0.0, 0.25)) * Rc;
+         let fade = smoothstep(0.0, 0.04, u) * (1.0 - smoothstep(0.35, 0.80, u));
+         zapTo(far, near, sd + floor(u * 9.0) * 0.37, 100.0, 1.5 + hash1(sd + 1.0), fade * zap * (0.55 + 0.55 * hash1(sd + 2.0)));
+      }
+      let sk = floor(t * 14.0);
+      // each hit of the bat calls one down, and it runs along the ground
+      let gy = (home.y + 2.28 * R) / s;
+      let hp1 = hitE * P.lightning * vis;
+      zapTo(vec2f(tipP.x + 160.0 * (hash1(hitN) - 0.5), -30.0), tipP, sk * 0.71 + hitN, 70.0, 3.2, hp1 * 1.2);
+      zapTo(tipP, vec2f(tipP.x - 460.0, gy + 20.0), sk * 0.93 + 4.0, 50.0, 1.8, hp1 * 0.8);
+      zapTo(tipP, vec2f(tipP.x + 800.0, gy + 10.0), sk * 1.13 + 8.0, 50.0, 1.8, hp1 * 0.8);
+      // a click calls one down where you clicked
+      let a11 = px(11.0);
+      let at = vec2f(unpackV(a11.xy), unpackV(a11.zw)) * rc;
+      zapTo(vec2f(at.x + 220.0 * (hash1(floor(at.x)) - 0.5), -30.0), at, sk * 0.77 + 2.0, 60.0, 2.4, relE * 1.3);
+      // when he flexes it jumps from fist to fist
+      zapTo((home + haL.xy * R) / s, (home + haR.xy * R) / s, sk * 0.61 + 5.0, 75.0, 1.8, (wB * 0.45 + 0.6 * press) * P.lightning * vis);
+      // a ping strikes him on the head, in front of everything
+      zapTo(vec2f(headP.x + 130.0 * (hash1(floor(t / 3.0)) - 0.5), -30.0), headP, sk * 0.83, 60.0, 3.2, wow * 1.4 * vis);
+      var L = 0.0;
+      var L2 = 0.0;
+      for (var i = 0; i < often(14); i++) {
+         let B = bB[i];
+         if (B.w > 0.01) {
+            let v = bolt(pc, bA[i].xy, bA[i].zw, B.x, B.y, B.z) * B.w;
+            if (i == bK - 1) { L2 = v; } else { L += v; }
+         }
+      }
+      L += ink(abs(length(pc - at) - 90.0 * (1.0 - relE)) - 1.2, 1.0) * relE * 0.6;
+      col += bc * min(L, 1.6) * 0.85 + hot * smoothstep(0.5, 1.2, L) * 0.85;
+
+      // ---------- the ground he stands on ----------
+      let gq = (q - vec2f(0.0, 2.27)) / vec2f(1.0, 0.16);
+      let gr = length(gq);
+      col += bc * (exp(-gr * 1.1) * (0.32 + 0.3 * hitE) + exp(-abs(gr - 1.75) * 9.0) * 0.16) * vis * (1.0 - 0.5 * idle);
+      if (hitE > 0.02) {
+         let wq = length((q - vec2f(tip.x, 2.2)) / vec2f(1.0, 0.18));
+         col += bc * exp(-abs(wq - (1.0 - hitE) * 5.0) * 7.0) * hitE * 0.8 * vis;
+      }
+      col = mix(col, col * 0.25, exp(-dot(gq, gq) * 1.6) * 0.7 * vis);
+
+      // ---------- him ----------
+      gZ = -50.0; gN = vec3f(0.0, 0.0, 1.0); gG = vec3f(0.0); gM = 0; gSh = 0.0; gCr = 0.0; gD = 9.0;
+      gP = vec4f(0.0); gE = vec3f(0.0); gAA = s / R;
+      if (vis > 0.01 && abs(q.x) < 3.6 && q.y > -3.5 && q.y < 2.95) {
+         // the head first: a log, seen a little from above
+         let r = 0.45;
+         let hh = 0.70;
+         let sp = 0.20 - 0.10 * hv.y;
+         let hq = rot2(-rolH) * (q - hd.xy);
+         let hx = sqrt(max(r * r - hq.x * hq.x, 0.0));
+         let dHead = max(abs(hq.x) - r, abs(hq.y) - hh - sp * hx);
+         let onTop = hq.y < -hh + sp * hx;
+         let nH = select(vec3f(rot2(rolH) * vec2f(hq.x / r, 0.05), hx / r), normalize(vec3f(rot2(rolH) * vec2f(0.0, -1.0), 0.45)), onTop);
+         let su = asin(clamp(hq.x / r, -1.0, 1.0)) - yawH;
+         let fq = vec2f(su * r, hq.y - sp * hx + 0.10 - 0.05 * hv.y);
+         let zH = hd.z + 0.22;
+         gD = dHead;
+         if (dHead < gAA) { gZ = zH + hx; }
+         let bt2 = fract(t / 3.7) * 3.7;
+         let eye = (1.0 - (smoothstep(0.0, 0.05, bt2) - smoothstep(0.08, 0.15, bt2))) * awake * (1.0 + 0.45 * wow - 0.35 * press - 0.25 * hitE);
+         let shout = clamp(hitE * 1.3 + 0.55 * hype * awake + 0.5 * wow, 0.0, 1.0);
+         // joints: feet planted, knees worked out from the hips
+         jPel = pel; jCh = ch; jHd = hd; jBat = bd;
+         jC = vec4f(cos(yawB), sin(yawB), cos(rolB), sin(rolB));
+         jT = vec4f(rolB, yawH, rolH, press);
+         jF = vec3f(-0.10 + 0.05 * hv.y, sp, -0.07 * wow + 0.03 * press + 0.03 * idle);
+         jBrow = othE;
+         jS[0] = shR; jE[0] = elR; jH[0] = haR; jS[1] = shL; jE[1] = elL; jH[1] = haL;
+         jFlex = smoothstep(vec2f(0.6), vec2f(1.8), abs(vec2f(aR.y - aR.x, aL.y - aL.x)));
+         for (var i = 0; i < 2; i++) {
+            let sd = f32(i) * 2.0 - 1.0;
+            let lift = max(sn * sd, 0.0) * amp * (0.20 * wA + 0.13 * wB + 0.10 * wC);
+            let hp = pel + rz(ry(vec3f(0.30 * sd, 0.10, 0.0), yawB * 0.6), rolB * -0.4);
+            let ft = vec3f(sd * 0.70 + hipX * 0.25, 2.12 - lift, 0.10 + 0.3 * lift);
+            let dv = ft - hp;
+            let dl = length(dv);
+            let ax = dv / dl;
+            var pole = vec3f(sd * 0.55 + yawB * 0.6, 0.0, 1.0);
+            pole = normalize(pole - ax * dot(pole, ax));
+            jHip[i] = hp; jFt[i] = ft;
+            jKn[i] = (hp + ft) * 0.5 + pole * sqrt(max(0.90 * 0.90 - dl * dl * 0.25, 0.0));
+         }
+         shapes(q);
+         if (gW < 0 && dHead < gAA) {
+            gN = nH;
+            gG = select(vec3f(fq.x * 0.8, hq.y, 60.0), vec3f(hq.x / r, (hq.y + hh) / (sp * r), 61.0), onTop);
+            gM = select(0, 3, onTop);
+            if (!onTop && abs(su) < 1.45) {
+               face(fq, ev, eye, shout, bc, 0.8 + 0.5 * hype + 0.6 * press + 0.4 * hitE);
+            }
+         }
+
+         // the log's shadow on his chest, and the waistband
+         if (gZ < zH && dHead > 0.0) { gSh = max(gSh, exp(-dHead * 9.0)); }
+         let wb = rot2(rolB * 0.4) * (q - pel.xy - vec2f(0.0, -0.25));
+         if (gM == 1 && wb.y < 0.04 + 0.10 * wb.x * wb.x) { gM = 5; }
+      }
+
+      // ---------- light on him ----------
+      let bx = min(min(3.6 - abs(q.x), q.y + 3.5), 2.95 - q.y);   // fades before the box he is drawn in ends
+      let cov = (1.0 - smoothstep(-gAA, gAA, gD)) * vis;
+      // the glow around him
+      let aura = exp(-max(gD, 0.0) * 7.0) * 0.55 + exp(-max(gD, 0.0) * 2.2) * 0.16;
+      col += bc * aura * (0.55 + 0.35 * w3 + 0.5 * hype + 0.6 * press + 0.6 * hitE + 0.6 * wow) * vis * (1.0 - 0.6 * idle) * smoothstep(0.0, 0.5, bx);
+      if (cov > 0.0) {
+         let n = gN;
+         let g = gG;
+         // wood grain along each muscle
+         let gw = vn(vec2f(g.x * 6.0 + g.z * 3.7, g.y * 1.7 + g.z));
+         let gl = 0.5 + 0.5 * sin((g.x * 58.0 + gw * 9.0 + g.z));
+         let gf = vn(vec2f(g.x * 48.0 + g.z, g.y * 4.0));
+         var base = mix(vec3f(0.33, 0.185, 0.10), vec3f(0.80, 0.575, 0.375), 0.28 + 0.34 * gl * (0.5 + 0.5 * gw) + 0.38 * gf);
+         var shine = 0.22;
+         if (gM == 1 || gM == 5) {
+            let fold = vn(vec2f(g.x * 5.0 + g.z, g.y * 2.0));
+            base = select(P.shorts * (0.85 + 0.6 * fold), mix(bc, vec3f(0.9), 0.35) * 0.75, gM == 5);
+            shine = 0.10;
+         } else if (gM == 2) {
+            base = mix(vec3f(0.42, 0.24, 0.12), vec3f(0.86, 0.64, 0.42), 0.25 + 0.45 * gl * gw + 0.3 * gf);
+            shine = 0.45;
+         } else if (gM == 3) {
+            let rr = length(g.xy) + 0.03 * gw;
+            base = mix(vec3f(0.45, 0.28, 0.16), vec3f(0.88, 0.68, 0.46), 0.5 + 0.5 * sin(rr * 46.0));
+            base = mix(vec3f(0.26, 0.14, 0.08), base, 1.0 - smoothstep(0.86, 0.94, rr));
+         }
+         base = mix(base, gP.rgb, gP.a);
+         let key = normalize(vec3f(-0.50, -0.62, 0.62));
+         let dif = clamp(dot(n, key) * 0.62 + 0.38, 0.0, 1.0);
+         let spec = pow(max(dot(n, normalize(key + vec3f(0.0, 0.0, 1.0))), 0.0), 26.0) * shine * (1.0 - gP.a);
+         let edge = pow(clamp(1.0 - n.z, 0.0, 1.0), 2.2);
+         let flash = 0.8 + 0.6 * hype + 0.9 * hitE + 0.7 * wow + 0.5 * relE + 0.5 * press;
+         var c = base * (0.15 + 1.18 * dif * dif) + vec3f(1.0, 0.93, 0.85) * spec;
+         c *= (1.0 - 0.55 * gCr) * (1.0 - 0.55 * gSh);
+         c *= 1.0 - 0.55 * smoothstep(0.62, 1.0, 1.0 - n.z);
+         // purple light from behind and from the ground
+         c += (base * 0.5 + 0.25) * bc * (edge * (0.55 + 0.45 * abs(n.x)) * 1.1 + max(n.y, 0.0) * 0.30) * flash * (1.0 - 0.5 * gSh) * (1.0 - 0.6 * idle);
+         // the bat crackles
+         if (gM == 2) {
+            let cr2 = zig(g.y * 9.0 + sk * 1.7) * 0.18 + zig(g.y * 23.0 + sk * 2.9) * 0.08;
+            c += hot * exp(-abs(g.x - cr2) * 60.0) * (0.5 + 0.8 * hitE) * P.lightning * awake;
+         }
+         c = c * (1.0 - 0.35 * idle) + gE;
+         col = mix(col, min(c, vec3f(1.0)), cov);
+      }
+      // a ping strikes him; drawn over him
+      if (wow > 0.02) {
+         col += (bc * min(L2, 1.6) + hot * smoothstep(0.5, 1.2, L2)) * vis;
+      }
+
+      // moving him: hold still for a second, drag for size, let go
+      let chg = px(10.0).z;
+      if (chg > 0.35 && px(10.0).y < 0.5) {
+         let m = p - sunbird.mouse;
+         let ang = fract(atan2(m.x, -m.y) / 6.2831853 + 1.0);
+         col += bc * ink(abs(length(m) - 22.0 * s) - 2.0 * s, s) * select(0.15, 0.9, ang < chg);
+      }
+      if (px(10.0).y > 0.5) {
+         let an = vec2f(unpackV(a11.xy), unpackV(a11.zw)) * res;
+         let rr = max(distance(an, sunbird.mouse), 8.0 * s);
+         let dm = min(abs(length(p - an) - rr) - 1.5 * s, length(p - an) - 5.0 * s);
+         col += bc * ink(dm, s) * 0.8;
+      }
+      // darker toward the corners, so the panels stay easy to read
+      col *= 1.0 - 0.55 * smoothstep(0.5, 1.15, length((p - res * 0.5) / res * 1.6));
+      return vec4f(min(col, vec3f(1.0)) * P.bg_opacity, 1.0);
+   }
+}
